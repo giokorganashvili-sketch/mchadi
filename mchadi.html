@@ -1,0 +1,2765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>მჭადის სახელი</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800;900&family=Noto+Sans+Georgian:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Brand & Surface Palette */
+      --background: #95D6FF;
+      --surface-container-low: #FFFFFF;
+      --surface-container: #EAF6FF;
+      --surface-container-high: #D6EEFF;
+
+      /* Ink & Contrast */
+      --on-surface: #002060;
+      --on-surface-variant: #1B4284;
+      --on-primary: #002060;
+      --on-dark: #FFFFFF;
+
+      /* Rules & Borders */
+      --outline: #002060;
+      --outline-variant: #5BA9E0;
+
+      /* Brand Accents */
+      --primary: #FFC700;
+      --primary-container: #FFC700;
+      --on-primary-container: #002060;
+      --secondary: #002060;
+      --tertiary: #95D6FF;
+      --error: #C53030;
+      --on-error: #FFFFFF;
+      --positive: #002060;
+      --warning: #FFC700;
+      --focus: #002060;
+
+      /* Data & Rank Accents */
+      --data-1: #FFC700;
+      --data-2: #002060;
+      --data-3: #FFFFFF;
+      --data-4: #4A90D9;
+      --data-context: #B8DEF8;
+
+      /* Fonts */
+      --font-headline: 'DM Sans', 'Noto Sans Georgian', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --font-body: 'DM Sans', 'Noto Sans Georgian', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --font-label: 'DM Sans', 'Noto Sans Georgian', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+      /* Type Scale */
+      --display-size: clamp(1.35rem, 1rem + 1.1vw, 2rem);
+      --headline-size: clamp(1.05rem, 0.9rem + 0.5vw, 1.35rem);
+      --subhead-size: clamp(0.95rem, 0.85rem + 0.25vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.88rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Radii */
+      --rounded: 0.875rem;
+      --rounded-lg: 1.375rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --shadow-navy: 0 4px 14px color-mix(in srgb, var(--outline) 16%, transparent);
+      --shadow-navy-deep: 0 10px 26px color-mix(in srgb, var(--outline) 24%, transparent);
+      --shadow-yellow-glow: 0 0 0 3px var(--primary), 0 0 18px color-mix(in srgb, var(--primary) 75%, transparent);
+      --shadow-yellow-soft: 0 0 0 2px var(--primary), 0 4px 14px color-mix(in srgb, var(--primary) 45%, transparent);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Dynamic Board Scaling Defaults */
+      --cat-width: 310px;
+      --cat-gap: 18px;
+      --sub-gap: 10px;
+      --box-pad-y: 12px;
+      --box-pad-x: 16px;
+      --token-w: 46px;
+      --token-h: 30px;
+      --token-gap: 10px;
+      --cat-font: 1.05rem;
+      --sub-font: 0.9375rem;
+      --team-min-w: 152px;
+      --team-pad-y: 10px;
+      --team-pad-x: 14px;
+      --team-score-size: 1.85rem;
+      --team-name-size: 0.9375rem;
+      --header-top-pad: max(54px, 6.2vh);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow-x: clip;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.35;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 800;
+      transition: transform var(--dur-micro) var(--ease-bounce),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  opacity var(--dur-micro) var(--ease-out);
+    }
+
+    button:focus-visible, input:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ============================================================
+       PERMANENT BRAND OVAL BADGE
+       ============================================================ */
+    .brand-oval {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 2.5px solid var(--outline);
+      border-radius: var(--rounded-full);
+      padding: 0.52rem 1.35rem;
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(1rem, 0.85rem + 0.65vw, 1.32rem);
+      letter-spacing: 0;
+      line-height: 1.15;
+      white-space: nowrap;
+      box-shadow: var(--shadow-navy);
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    /* ============================================================
+       SETUP SCREEN (Minimalist Blank Template)
+       ============================================================ */
+    .setup-view {
+      min-height: 100vh;
+      width: 100%;
+      background-color: var(--background);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+
+    .setup-top {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .setup-grid {
+      width: 100%;
+      max-width: 960px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .setup-panel {
+      background-color: var(--surface-container-low);
+      border: 2.5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-navy);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      min-width: 0;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 900;
+      color: var(--on-surface);
+      letter-spacing: -0.02em;
+    }
+
+    .btn-pill {
+      border-radius: var(--rounded-full);
+      padding: 0.5rem 1.05rem;
+      font-size: 0.9rem;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+    }
+
+    .btn-pill:hover {
+      transform: translateY(-1px) scale(1.02);
+      box-shadow: var(--shadow-yellow-soft);
+    }
+
+    .btn-pill:active {
+      transform: scale(0.97);
+    }
+
+    .btn-yellow {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--outline);
+    }
+
+    .btn-navy {
+      background-color: var(--secondary);
+      color: var(--on-dark);
+      border-color: var(--outline);
+    }
+
+    .btn-ghost {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+
+    .btn-icon-del {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      padding: 0;
+      border-radius: var(--rounded-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      line-height: 1;
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .btn-icon-del:hover {
+      background-color: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 0;
+      flex: 1;
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    .setup-input {
+      width: 100%;
+      min-width: 0;
+      height: 42px;
+      padding: 0 var(--space-md);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .setup-input::placeholder {
+      color: var(--on-surface-variant);
+      opacity: 0.65;
+      font-weight: 600;
+    }
+
+    .setup-input:focus {
+      background-color: var(--surface-container-low);
+      box-shadow: var(--shadow-yellow-soft);
+    }
+
+    .setup-input.input-invalid {
+      border-color: var(--error);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--error) 35%, transparent);
+    }
+
+    .setup-categories-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .setup-cat-card {
+      background-color: var(--surface-container);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .setup-cat-top {
+      display: flex;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+
+    .setup-subs-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+
+    .setup-sub-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px 38px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .setup-cat-actions {
+      display: flex;
+      justify-content: flex-start;
+      padding-top: var(--space-xs);
+    }
+
+    .team-add-row {
+      display: flex;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+
+    .team-add-btn {
+      width: 44px;
+      height: 42px;
+      min-width: 44px;
+      border-radius: var(--rounded-full);
+      font-size: 1.35rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .team-add-btn:hover {
+      box-shadow: var(--shadow-yellow-soft);
+      transform: scale(1.04);
+    }
+
+    .setup-teams-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .setup-team-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background-color: var(--surface-container);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-md);
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+
+    .setup-team-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .setup-footer {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .setup-status-msg {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--error);
+    }
+
+    .btn-start {
+      padding: 0.78rem 2.4rem;
+      font-size: 1.1rem;
+      font-weight: 900;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-navy);
+      min-height: 48px;
+    }
+
+    .btn-start:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: var(--shadow-yellow-glow);
+    }
+
+    /* ============================================================
+       HOST GAME BOARD (Single-Screen 100vw x 100vh, NO Scrollbars)
+       ============================================================ */
+    .board-view {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background-color: var(--background);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .board-header {
+      position: static !important;
+      width: 100%;
+      padding: var(--header-top-pad) var(--space-lg) var(--space-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      overflow: visible;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .teams-bar {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: stretch;
+      gap: var(--space-sm);
+      overflow: visible;
+    }
+
+    .team-card {
+      position: relative;
+      overflow: visible;
+      background-color: var(--surface-container-low);
+      border: 2.5px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--team-pad-y) var(--team-pad-x);
+      min-width: var(--team-min-w);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      box-shadow: var(--shadow-navy);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+
+    .team-card:hover {
+      box-shadow: var(--shadow-yellow-soft);
+    }
+
+    .team-card.buzz-first {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-yellow-glow);
+    }
+
+    .team-card.anim-pop {
+      animation: cardPop 340ms var(--ease-bounce);
+    }
+
+    .team-card.anim-glow-15 {
+      animation: cardGlow15 820ms var(--ease-out);
+    }
+
+    .buzz-rank-badge {
+      position: absolute;
+      top: -11px;
+      right: -10px;
+      min-width: 26px;
+      height: 26px;
+      padding: 0 7px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.82rem;
+      line-height: 1;
+      z-index: 5;
+      pointer-events: none;
+      animation: badgePop 240ms var(--ease-bounce);
+    }
+
+    .buzz-rank-badge.rank-1 {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-yellow-soft);
+    }
+
+    .buzz-rank-badge.rank-other {
+      background-color: var(--secondary);
+      color: var(--on-dark);
+    }
+
+    .team-name {
+      font-weight: 800;
+      font-size: var(--team-name-size);
+      color: var(--on-surface);
+      text-align: center;
+      max-width: 170px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .team-score {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--team-score-size);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1;
+      user-select: none;
+    }
+
+    .team-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      margin-top: 2px;
+    }
+
+    .score-btn {
+      min-width: 44px;
+      height: 30px;
+      padding: 0 0.65rem;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.84rem;
+      font-weight: 900;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-btn:hover {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-yellow-soft);
+      transform: translateY(-1px) scale(1.06);
+    }
+
+    .score-btn:active {
+      transform: scale(0.95);
+    }
+
+    .score-btn-15 {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: var(--space-xs);
+      flex-shrink: 0;
+    }
+
+    .ctrl-btn {
+      border-radius: var(--rounded-full);
+      padding: 0.42rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 800;
+      min-height: 36px;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      box-shadow: var(--shadow-navy);
+      white-space: nowrap;
+    }
+
+    .ctrl-btn:hover:not(:disabled) {
+      box-shadow: var(--shadow-yellow-soft);
+      transform: translateY(-1px);
+    }
+
+    .ctrl-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    .ctrl-btn-navy {
+      background-color: var(--secondary);
+      color: var(--on-dark);
+    }
+
+    .ctrl-btn-yellow {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Floating +10 / +15 Badges & Mchadi Confetti Burst */
+    .floating-score {
+      position: absolute;
+      left: 50%;
+      top: -6px;
+      transform: translate(-50%, 0);
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 1.45rem;
+      color: var(--on-surface);
+      background-color: var(--primary);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded-full);
+      padding: 0.14rem 0.65rem;
+      pointer-events: none;
+      z-index: 40;
+      white-space: nowrap;
+      box-shadow: var(--shadow-navy);
+      animation: floatScoreUp 900ms var(--ease-out) forwards;
+    }
+
+    .mchadi-particle {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 24px;
+      height: 15px;
+      pointer-events: none;
+      z-index: 35;
+      animation: mchadiBurst var(--burst-dur, 950ms) var(--ease-out) forwards;
+    }
+
+    /* ============================================================
+       MAIN GAME BOARD AREA (Compact & Content-Hugging — NO Stretch)
+       ============================================================ */
+    .board-main {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      padding: var(--space-sm) var(--space-lg) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      align-content: center;
+      gap: var(--cat-gap);
+      overflow: hidden;
+    }
+
+    .category-card {
+      width: var(--cat-width);
+      max-width: 100%;
+      height: auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--sub-gap);
+      flex: 0 1 auto;
+    }
+
+    .main-cat-bar {
+      width: 100%;
+      height: auto;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 2.5px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.48rem 0.85rem;
+      text-align: center;
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--cat-font);
+      line-height: 1.2;
+      box-shadow: var(--shadow-navy);
+      word-break: break-word;
+    }
+
+    .subcategories-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sub-gap);
+      width: 100%;
+      height: auto;
+    }
+
+    .subcategory-row {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: auto;
+      border: 2.5px solid var(--outline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background-color: var(--surface-container-low);
+      box-shadow: var(--shadow-navy);
+    }
+
+    .subcategory-bar {
+      width: 100%;
+      height: auto;
+      background-color: var(--secondary);
+      color: var(--on-dark);
+      padding: 0.42rem 0.75rem;
+      text-align: center;
+      font-weight: 800;
+      font-size: var(--sub-font);
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .tokens-box {
+      width: 100%;
+      height: auto;
+      background-color: var(--surface-container-low);
+      padding: var(--box-pad-y) var(--box-pad-x);
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: var(--token-gap);
+    }
+
+    /* Mchadi-Shaped Question Token */
+    .mchadi-token {
+      position: relative;
+      width: var(--token-w);
+      height: var(--token-h);
+      padding: 0;
+      border: 2px solid var(--outline);
+      border-radius: 48% 52% 46% 54% / 55% 45% 55% 45%;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 0 var(--outline);
+      transition: transform var(--dur-micro) var(--ease-bounce),
+                  opacity var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .mchadi-token::before {
+      content: '';
+      position: absolute;
+      inset: 4px 8px;
+      border-radius: 50%;
+      border-top: 1.5px solid color-mix(in srgb, var(--outline) 28%, transparent);
+      pointer-events: none;
+    }
+
+    .mchadi-token:hover {
+      transform: translateY(-2px) scale(1.08);
+      box-shadow: var(--shadow-yellow-soft);
+    }
+
+    .mchadi-token:active {
+      transform: scale(0.94);
+    }
+
+    .mchadi-token.is-used {
+      background-color: var(--surface-container-high);
+      opacity: 0.42;
+      box-shadow: none;
+    }
+
+    .mchadi-token.is-used::before {
+      display: none;
+    }
+
+    .mchadi-token .used-mark {
+      display: none;
+      font-weight: 900;
+      font-size: calc(var(--token-h) * 0.58);
+      line-height: 1;
+      color: var(--on-surface);
+    }
+
+    .mchadi-token.is-used .used-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ============================================================
+       MODALS (QR, New Game Confirmation, Leaderboard)
+       ============================================================ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: color-mix(in srgb, var(--outline) 45%, transparent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-lg);
+      z-index: 100;
+      animation: fadeIn var(--dur-short) var(--ease-out);
+    }
+
+    .modal-card {
+      background-color: var(--surface-container-low);
+      border: 3px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-navy-deep);
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+      text-align: center;
+      animation: modalPop var(--dur-short) var(--ease-bounce);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 1.35rem;
+      color: var(--on-surface);
+    }
+
+    .qr-frame {
+      background-color: var(--surface-container-low);
+      border: 2.5px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-frame svg {
+      display: block;
+      width: 210px;
+      height: 210px;
+    }
+
+    .room-code-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background-color: var(--surface-container);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-md);
+      max-width: 100%;
+    }
+
+    .room-link-text {
+      font-family: var(--font-label);
+      font-weight: 800;
+      font-size: 0.84rem;
+      color: var(--on-surface);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 230px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      width: 100%;
+    }
+
+    /* Leaderboard Modal */
+    .leaderboard-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .lb-row {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: 0.65rem 0.9rem;
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 800;
+      text-align: left;
+    }
+
+    .lb-row.place-1 {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-yellow-soft);
+      transform: scale(1.02);
+    }
+
+    .lb-row.place-2 {
+      background-color: var(--surface-container-low);
+      border-width: 2.5px;
+    }
+
+    .lb-row.place-3 {
+      background-color: var(--surface-container-high);
+    }
+
+    .lb-rank {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background-color: var(--secondary);
+      color: var(--on-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+
+    .lb-row.place-1 .lb-rank {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .lb-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 1rem;
+    }
+
+    .lb-score {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 1.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ============================================================
+       MOBILE PLAYER MODE (?room=<ROOM_ID> or In-App Simulator)
+       ============================================================ */
+    .player-view {
+      width: 100vw;
+      min-height: 100vh;
+      background-color: var(--background);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-lg);
+      gap: var(--space-lg);
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .player-team-list {
+      width: 100%;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .player-team-btn {
+      width: 100%;
+      min-height: 60px;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 3px solid var(--outline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 1.2rem;
+      font-weight: 900;
+      box-shadow: var(--shadow-navy);
+      touch-action: manipulation;
+    }
+
+    .player-team-btn:hover, .player-team-btn:active {
+      background-color: var(--primary);
+      box-shadow: var(--shadow-yellow-glow);
+      transform: scale(0.98);
+    }
+
+    .player-buzzer-stage {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xl);
+      touch-action: manipulation;
+    }
+
+    .player-team-badge {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 2.5px solid var(--outline);
+      border-radius: var(--rounded-full);
+      padding: 0.48rem 1.35rem;
+      font-weight: 900;
+      font-size: 1.05rem;
+      box-shadow: var(--shadow-navy);
+      max-width: 85vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .mchadi-buzzer-btn {
+      position: relative;
+      width: min(78vw, 320px);
+      height: min(50vw, 206px);
+      border-radius: 48% 52% 46% 54% / 55% 45% 55% 45%;
+      border: 4px solid var(--outline);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: 0 12px 0 var(--outline), 0 18px 34px color-mix(in srgb, var(--outline) 28%, transparent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 80ms var(--ease-out),
+                  box-shadow 80ms var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  opacity var(--dur-micro) var(--ease-out);
+    }
+
+    .mchadi-buzzer-btn::before {
+      content: '';
+      position: absolute;
+      inset: 16% 14%;
+      border-radius: 50%;
+      border-top: 3px solid color-mix(in srgb, var(--outline) 25%, transparent);
+      pointer-events: none;
+    }
+
+    .mchadi-buzzer-btn:active:not(:disabled) {
+      transform: translateY(8px) scale(0.97);
+      box-shadow: 0 4px 0 var(--outline);
+    }
+
+    .mchadi-buzzer-btn.is-locked {
+      background-color: var(--surface-container-high);
+      opacity: 0.65;
+      transform: translateY(8px);
+      box-shadow: 0 4px 0 var(--outline);
+      cursor: default;
+    }
+
+    .mchadi-buzzer-btn.is-locked::before {
+      display: none;
+    }
+
+    .buzzer-lock-dot {
+      display: none;
+      width: 24px;
+      height: 24px;
+      border-radius: var(--rounded-full);
+      background-color: var(--secondary);
+    }
+
+    .mchadi-buzzer-btn.is-locked .buzzer-lock-dot {
+      display: block;
+    }
+
+    /* Simulator Overlay for Testing Player Mode Inline */
+    .sim-frame {
+      background-color: var(--background);
+      border: 3px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      width: 100%;
+      max-width: 360px;
+      min-height: 440px;
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-navy-deep);
+    }
+
+    .sim-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* ============================================================
+       KEYFRAMES & RESPONSIVE
+       ============================================================ */
+    @keyframes cardPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.09); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes cardGlow15 {
+      0% { box-shadow: var(--shadow-yellow-glow); }
+      65% { box-shadow: 0 0 0 4px var(--primary), 0 0 28px color-mix(in srgb, var(--primary) 85%, transparent); }
+      100% { box-shadow: var(--shadow-navy); }
+    }
+
+    @keyframes badgePop {
+      0% { transform: scale(0.4); opacity: 0; }
+      70% { transform: scale(1.18); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes floatScoreUp {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, 6px) scale(0.75);
+      }
+      18% {
+        opacity: 1;
+        transform: translate(-50%, -10px) scale(1.06);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -46px) scale(0.95);
+      }
+    }
+
+    @keyframes mchadiBurst {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, 0) rotate(0deg) scale(0.7);
+      }
+      25% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--tx, 0px)), var(--ty, -60px)) rotate(var(--rot, 160deg)) scale(0.92);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.93); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 780px) {
+      .setup-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .setup-view {
+        padding: var(--space-md);
+      }
+      .setup-sub-row {
+        grid-template-columns: minmax(0, 1fr) 78px 38px;
+      }
+      .board-header {
+        padding: max(48px, 6vh) var(--space-sm) var(--space-xs);
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .board-main {
+        padding: var(--space-xs) var(--space-sm) var(--space-sm);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= SETUP VIEW ================= -->
+  <main id="setup-view" class="setup-view hidden">
+    <div class="setup-top">
+      <div class="brand-oval">მჭადის სახელი</div>
+    </div>
+
+    <div class="setup-grid">
+      <!-- Step 1: Categories & Subcategories -->
+      <section class="setup-panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Categories</h2>
+          <button type="button" class="btn-pill btn-yellow" onclick="addSetupCategory()">+ Category</button>
+        </div>
+        <div id="setup-categories-list" class="setup-categories-list"></div>
+      </section>
+
+      <!-- Step 2: Teams / Players -->
+      <section class="setup-panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Teams</h2>
+        </div>
+        <div class="team-add-row">
+          <div class="field-group">
+            <label class="field-label" for="team-name-input">Team / Player</label>
+            <input id="team-name-input" class="setup-input" type="text" placeholder="Team / Player" onkeydown="handleTeamInputKey(event)">
+          </div>
+          <button type="button" class="team-add-btn" aria-label="Add team" onclick="addSetupTeam()">+</button>
+        </div>
+        <div id="setup-teams-list" class="setup-teams-list"></div>
+      </section>
+    </div>
+
+    <div class="setup-footer">
+      <span id="setup-error-msg" class="setup-status-msg"></span>
+      <button type="button" class="btn-start" onclick="startGame()">Start</button>
+    </div>
+  </main>
+
+  <!-- ================= HOST GAME BOARD ================= -->
+  <div id="board-view" class="board-view hidden">
+    <header id="board-header" class="board-header">
+      <div class="brand-oval">მჭადის სახელი</div>
+      <div id="teams-bar" class="teams-bar"></div>
+      <div class="header-controls">
+        <button type="button" id="btn-unbuzz" class="ctrl-btn ctrl-btn-yellow" onclick="handleUnbuzz()">Unbuzz</button>
+        <button type="button" id="btn-qr" class="ctrl-btn" onclick="openQrModal()">QR</button>
+        <button type="button" id="btn-undo" class="ctrl-btn" onclick="handleUndo()" disabled>Undo</button>
+        <button type="button" id="btn-new-game" class="ctrl-btn ctrl-btn-navy" onclick="openNewGameModal()">New Game</button>
+      </div>
+    </header>
+
+    <main id="board-main" class="board-main"></main>
+  </div>
+
+  <!-- ================= MOBILE PLAYER VIEW (?room=...) ================= -->
+  <div id="player-view" class="player-view hidden">
+    <div class="brand-oval">მჭადის სახელი</div>
+
+    <div id="player-select-stage" class="player-team-list hidden"></div>
+
+    <div id="player-buzzer-stage" class="player-buzzer-stage hidden">
+      <div id="player-team-badge" class="player-team-badge"></div>
+      <button type="button" id="mchadi-buzzer-btn" class="mchadi-buzzer-btn" aria-label="Buzz" onclick="handlePlayerBuzz()">
+        <span class="buzzer-lock-dot"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= QR MODAL ================= -->
+  <div id="qr-modal" class="modal-backdrop hidden" onclick="handleBackdropClose(event, 'qr-modal')">
+    <div class="modal-card">
+      <h2 class="modal-title">QR</h2>
+      <div id="qr-frame" class="qr-frame"></div>
+      <div class="room-code-pill">
+        <span id="room-link-text" class="room-link-text"></span>
+        <button type="button" id="btn-copy-link" class="btn-pill btn-ghost" onclick="copyRoomLink()">Copy</button>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-pill btn-yellow" onclick="openBuzzerPreview()">Buzzer</button>
+        <button type="button" class="btn-pill btn-navy" onclick="closeQrModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= INLINE BUZZER PREVIEW MODAL ================= -->
+  <div id="sim-modal" class="modal-backdrop hidden" onclick="handleBackdropClose(event, 'sim-modal')">
+    <div class="sim-frame">
+      <div class="sim-top">
+        <div class="brand-oval">მჭადის სახელი</div>
+        <button type="button" class="btn-icon-del" aria-label="Close" onclick="closeBuzzerPreview()">&times;</button>
+      </div>
+      <div id="sim-select-stage" class="player-team-list"></div>
+      <div id="sim-buzzer-stage" class="player-buzzer-stage hidden">
+        <div id="sim-team-badge" class="player-team-badge"></div>
+        <button type="button" id="sim-buzzer-btn" class="mchadi-buzzer-btn" aria-label="Buzz" onclick="handleSimBuzz()">
+          <span class="buzzer-lock-dot"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= NEW GAME CONFIRMATION MODAL ================= -->
+  <div id="confirm-modal" class="modal-backdrop hidden" onclick="handleBackdropClose(event, 'confirm-modal')">
+    <div class="modal-card">
+      <h2 class="modal-title">Start a new game?</h2>
+      <div class="modal-actions">
+        <button type="button" class="btn-pill btn-ghost" onclick="closeNewGameModal()">Cancel</button>
+        <button type="button" class="btn-pill btn-yellow" onclick="confirmNewGame()">New Game</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LEADERBOARD MODAL ================= -->
+  <div id="leaderboard-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h2 class="modal-title">Leaderboard</h2>
+      <div id="leaderboard-list" class="leaderboard-list"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-pill btn-yellow" onclick="confirmNewGame()">New Game</button>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ============================================================
+       PURE-JS QR CODE GENERATOR (Zero External Dependencies)
+       Supports Byte Mode, EC Level M, Versions 1..10
+       ============================================================ */
+    const QRGen = (function () {
+      const EC_M_BLOCKS = [
+        null,
+        [1, 16, 10], [1, 28, 16], [1, 44, 26], [2, 32, 18], [2, 43, 24],
+        [4, 27, 16], [4, 31, 18], [2, 38, 22, 2, 39, 23],
+        [3, 36, 20, 2, 37, 21], [4, 43, 25, 1, 44, 26]
+      ];
+      const ALIGN_POS = [
+        [], [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
+        [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]
+      ];
+      const GF_EXP = new Uint8Array(512);
+      const GF_LOG = new Uint8Array(256);
+      (function initGF() {
+        let x = 1;
+        for (let i = 0; i < 255; i++) {
+          GF_EXP[i] = x;
+          GF_LOG[x] = i;
+          x <<= 1;
+          if (x & 0x100) x ^= 0x11d;
+        }
+        for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+      })();
+
+      function gfMul(a, b) {
+        if (a === 0 || b === 0) return 0;
+        return GF_EXP[GF_LOG[a] + GF_LOG[b]];
+      }
+
+      function rsPoly(ecLen) {
+        let poly = [1];
+        for (let i = 0; i < ecLen; i++) {
+          const next = new Array(poly.length + 1).fill(0);
+          const factor = GF_EXP[i];
+          for (let j = 0; j < poly.length; j++) {
+            next[j] ^= poly[j];
+            next[j + 1] ^= gfMul(poly[j], factor);
+          }
+          poly = next;
+        }
+        return poly;
+      }
+
+      function rsEncode(data, ecLen) {
+        const gen = rsPoly(ecLen);
+        const res = new Uint8Array(data.length + ecLen);
+        res.set(data);
+        for (let i = 0; i < data.length; i++) {
+          const coef = res[i];
+          if (coef !== 0) {
+            for (let j = 0; j < gen.length; j++) {
+              res[i + j] ^= gfMul(gen[j], coef);
+            }
+          }
+        }
+        return res.slice(data.length);
+      }
+
+      function encodeBytes(text) {
+        if (typeof TextEncoder !== 'undefined') {
+          return Array.from(new TextEncoder().encode(text));
+        }
+        const out = [];
+        for (let i = 0; i < text.length; i++) {
+          out.push(text.charCodeAt(i) & 0xff);
+        }
+        return out;
+      }
+
+      function buildMatrix(text) {
+        const bytes = encodeBytes(text);
+        let ver = 1;
+        while (ver <= 10) {
+          const spec = EC_M_BLOCKS[ver];
+          let cap = 0;
+          for (let i = 0; i < spec.length; i += 3) cap += spec[i] * spec[i + 2];
+          const headerBytes = ver < 10 ? 2 : 3;
+          if (bytes.length + headerBytes <= cap) break;
+          ver++;
+        }
+        if (ver > 10) ver = 10;
+
+        const spec = EC_M_BLOCKS[ver];
+        const blocksSpec = [];
+        for (let i = 0; i < spec.length; i += 3) {
+          for (let c = 0; c < spec[i]; c++) {
+            blocksSpec.push({ total: spec[i + 1], data: spec[i + 2] });
+          }
+        }
+        const totalData = blocksSpec.reduce((s, b) => s + b.data, 0);
+
+        const bits = [];
+        const pushBits = (val, len) => {
+          for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+        };
+        pushBits(0b0100, 4);
+        pushBits(Math.min(bytes.length, totalData - 2), ver < 10 ? 8 : 16);
+        for (let i = 0; i < bytes.length && bits.length < totalData * 8; i++) {
+          pushBits(bytes[i], 8);
+        }
+        for (let i = 0; i < 4 && bits.length < totalData * 8; i++) bits.push(0);
+        while (bits.length % 8 !== 0) bits.push(0);
+        const pad = [0xec, 0x11];
+        let pIdx = 0;
+        while (bits.length < totalData * 8) {
+          pushBits(pad[pIdx % 2], 8);
+          pIdx++;
+        }
+
+        const dataBytes = new Uint8Array(totalData);
+        for (let i = 0; i < totalData; i++) {
+          let b = 0;
+          for (let j = 0; j < 8; j++) b = (b << 1) | bits[i * 8 + j];
+          dataBytes[i] = b;
+        }
+
+        const dataBlocks = [];
+        const ecBlocks = [];
+        let offset = 0;
+        for (const bs of blocksSpec) {
+          const slice = dataBytes.slice(offset, offset + bs.data);
+          offset += bs.data;
+          dataBlocks.push(slice);
+          ecBlocks.push(rsEncode(slice, bs.total - bs.data));
+        }
+
+        const interleaved = [];
+        const maxData = Math.max(...dataBlocks.map((b) => b.length));
+        for (let i = 0; i < maxData; i++) {
+          for (const b of dataBlocks) if (i < b.length) interleaved.push(b[i]);
+        }
+        const maxEc = Math.max(...ecBlocks.map((b) => b.length));
+        for (let i = 0; i < maxEc; i++) {
+          for (const b of ecBlocks) if (i < b.length) interleaved.push(b[i]);
+        }
+
+        const size = ver * 4 + 17;
+        const grid = Array.from({ length: size }, () => new Int8Array(size).fill(-1));
+        const fixed = Array.from({ length: size }, () => new Uint8Array(size));
+
+        function setMod(r, c, val, isFixed) {
+          if (r < 0 || c < 0 || r >= size || c >= size) return;
+          grid[r][c] = val ? 1 : 0;
+          if (isFixed) fixed[r][c] = 1;
+        }
+
+        function drawFinder(r, c) {
+          for (let dr = -1; dr <= 7; dr++) {
+            for (let dc = -1; dc <= 7; dc++) {
+              const rr = r + dr;
+              const cc = c + dc;
+              if (rr < 0 || cc < 0 || rr >= size || cc >= size) continue;
+              const inSquare = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+              const onBorder = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+              const inCenter = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+              setMod(rr, cc, inSquare && (onBorder || inCenter), true);
+            }
+          }
+        }
+
+        drawFinder(0, 0);
+        drawFinder(0, size - 7);
+        drawFinder(size - 7, 0);
+
+        for (let i = 8; i < size - 8; i++) {
+          setMod(6, i, i % 2 === 0, true);
+          setMod(i, 6, i % 2 === 0, true);
+        }
+        setMod(size - 8, 8, 1, true);
+
+        const aligns = ALIGN_POS[ver];
+        for (const r of aligns) {
+          for (const c of aligns) {
+            if (fixed[r][c]) continue;
+            for (let dr = -2; dr <= 2; dr++) {
+              for (let dc = -2; dc <= 2; dc++) {
+                const dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+                setMod(r + dr, c + dc, dark, true);
+              }
+            }
+          }
+        }
+
+        for (let i = 0; i < 9; i++) {
+          if (!fixed[8][i]) fixed[8][i] = 1;
+          if (!fixed[i][8]) fixed[i][8] = 1;
+          if (i < 8 && !fixed[8][size - 1 - i]) fixed[8][size - 1 - i] = 1;
+          if (i < 7 && !fixed[size - 1 - i][8]) fixed[size - 1 - i][8] = 1;
+        }
+        if (ver >= 7) {
+          for (let i = 0; i < 6; i++) {
+            for (let j = 0; j < 3; j++) {
+              fixed[i][size - 11 + j] = 1;
+              fixed[size - 11 + j][i] = 1;
+            }
+          }
+        }
+
+        const bitStream = [];
+        for (const b of interleaved) {
+          for (let i = 7; i >= 0; i--) bitStream.push((b >> i) & 1);
+        }
+
+        let bPtr = 0;
+        let up = true;
+        for (let col = size - 1; col > 0; col -= 2) {
+          if (col === 6) col--;
+          for (let step = 0; step < size; step++) {
+            const r = up ? size - 1 - step : step;
+            for (let d = 0; d < 2; d++) {
+              const c = col - d;
+              if (!fixed[r][c]) {
+                const bit = bPtr < bitStream.length ? bitStream[bPtr++] : 0;
+                const mask = (r + c) % 2 === 0 ? 1 : 0;
+                grid[r][c] = bit ^ mask;
+              }
+            }
+          }
+          up = !up;
+        }
+
+        // Format info for EC Level M (00) + Mask 0 (000) -> 101010000010010
+        const fmt = 0b101010000010010;
+        const fmtBits = [];
+        for (let i = 14; i >= 0; i--) fmtBits.push((fmt >> i) & 1);
+        const coordsA = [
+          [8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8],
+          [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]
+        ];
+        const coordsB = [
+          [size - 1, 8], [size - 2, 8], [size - 3, 8], [size - 4, 8],
+          [size - 5, 8], [size - 6, 8], [size - 7, 8],
+          [8, size - 8], [8, size - 7], [8, size - 6], [8, size - 5],
+          [8, size - 4], [8, size - 3], [8, size - 2], [8, size - 1]
+        ];
+        for (let i = 0; i < 15; i++) {
+          grid[coordsA[i][0]][coordsA[i][1]] = fmtBits[i];
+          grid[coordsB[i][0]][coordsB[i][1]] = fmtBits[i];
+        }
+
+        return grid;
+      }
+
+      function toSvgString(text) {
+        const m = buildMatrix(text);
+        const n = m.length;
+        const pad = 2;
+        const vb = n + pad * 2;
+        let rects = '';
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (m[r][c] === 1) {
+              rects += `<rect x="${c + pad}" y="${r + pad}" width="1" height="1" />`;
+            }
+          }
+        }
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vb} ${vb}" shape-rendering="crispEdges" aria-hidden="true"><rect width="${vb}" height="${vb}" fill="var(--surface-container-low)"/><g fill="var(--on-surface)">${rects}</g></svg>`;
+      }
+
+      return { toSvgString };
+    })();
+
+    /* ============================================================
+       WEB AUDIO SYNTHESIZER (Zero External Audio Files)
+       ============================================================ */
+    let audioCtx = null;
+
+    function ensureAudio() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) {
+        audioCtx = new Ctx();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(function () {});
+      }
+      return audioCtx;
+    }
+
+    function playMobileBuzzTone() {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
+      gain.gain.setValueAtTime(0.24, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.17);
+    }
+
+    function playHostFirstBuzzSound() {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const freqs = [587.33, 880];
+      freqs.forEach(function (f, idx) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        const start = now + idx * 0.075;
+        osc.frequency.setValueAtTime(f, start);
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.linearRampToValueAtTime(0.28, start + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.42);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.44);
+      });
+    }
+
+    function playHostSecondaryBuzzSound() {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(440, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.11, now + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.15);
+    }
+
+    /* ============================================================
+       APPLICATION STATE & PERSISTENCE
+       ============================================================ */
+    let appState = {
+      screen: 'setup',
+      roomId: '',
+      setupCategories: [],
+      setupTeams: [],
+      categories: [],
+      teams: [],
+      history: [],
+      buzzQueue: []
+    };
+
+    let playerState = {
+      roomId: '',
+      teams: [],
+      selectedTeamId: '',
+      locked: false
+    };
+
+    let simState = {
+      selectedTeamId: '',
+      locked: false
+    };
+
+    let roomChannel = null;
+    let idCounter = 1;
+
+    function uid(prefix) {
+      idCounter += 1;
+      return `${prefix}_${Date.now().toString(36)}_${idCounter}`;
+    }
+
+    function createRoomCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = '';
+      for (let i = 0; i < 6; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return code;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            screen: appState.screen,
+            roomId: appState.roomId,
+            setupCategories: appState.setupCategories,
+            setupTeams: appState.setupTeams,
+            categories: appState.categories,
+            teams: appState.teams,
+            history: appState.history,
+            buzzQueue: appState.buzzQueue
+          });
+        } catch (err) {
+          /* Ignore persistence failures gracefully */
+        }
+      }
+    }
+
+    async function restoreState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState.screen = saved.screen === 'board' ? 'board' : 'setup';
+            appState.roomId = saved.roomId || '';
+            appState.setupCategories = Array.isArray(saved.setupCategories) ? saved.setupCategories : [];
+            appState.setupTeams = Array.isArray(saved.setupTeams) ? saved.setupTeams : [];
+            appState.categories = Array.isArray(saved.categories) ? saved.categories : [];
+            appState.teams = Array.isArray(saved.teams) ? saved.teams : [];
+            appState.history = Array.isArray(saved.history) ? saved.history : [];
+            appState.buzzQueue = Array.isArray(saved.buzzQueue) ? saved.buzzQueue : [];
+          }
+        } catch (err) {
+          /* Ignore restore failures */
+        }
+      }
+    }
+
+    /* ============================================================
+       BROADCAST CHANNEL SYNC (HOST <-> PLAYER)
+       ============================================================ */
+    function initHostChannel(roomId) {
+      if (roomChannel) {
+        roomChannel.close();
+        roomChannel = null;
+      }
+      if (typeof BroadcastChannel === 'undefined' || !roomId) return;
+      roomChannel = new BroadcastChannel(`mchadi-room-${roomId}`);
+      roomChannel.onmessage = function (ev) {
+        const msg = ev.data;
+        if (!msg || typeof msg !== 'object') return;
+        if (msg.type === 'PLAYER_HELLO') {
+          broadcastHostSync();
+        } else if (msg.type === 'PLAYER_BUZZ' && msg.teamId) {
+          registerTeamBuzz(msg.teamId);
+        }
+      };
+      broadcastHostSync();
+    }
+
+    function broadcastHostSync() {
+      const payload = {
+        type: 'HOST_SYNC',
+        roomId: appState.roomId,
+        teams: appState.teams.map(function (t) { return { id: t.id, name: t.name }; }),
+        buzzQueue: appState.buzzQueue.slice()
+      };
+      if (roomChannel) {
+        roomChannel.postMessage(payload);
+      }
+      syncSimWithHost();
+    }
+
+    function registerTeamBuzz(teamId) {
+      if (appState.screen !== 'board') return;
+      const exists = appState.teams.some(function (t) { return t.id === teamId; });
+      if (!exists) return;
+      if (appState.buzzQueue.includes(teamId)) return;
+
+      appState.buzzQueue.push(teamId);
+      if (appState.buzzQueue.length === 1) {
+        playHostFirstBuzzSound();
+      } else {
+        playHostSecondaryBuzzSound();
+      }
+      renderTeamsBar();
+      broadcastHostSync();
+      persistState();
+    }
+
+    /* ============================================================
+       SETUP SCREEN LOGIC (Blank Minimalist Template)
+       ============================================================ */
+    function renderSetup() {
+      const catList = document.getElementById('setup-categories-list');
+      const teamList = document.getElementById('setup-teams-list');
+      if (!catList || !teamList) return;
+
+      catList.innerHTML = '';
+      appState.setupCategories.forEach(function (cat) {
+        const card = document.createElement('div');
+        card.className = 'setup-cat-card';
+
+        const top = document.createElement('div');
+        top.className = 'setup-cat-top';
+
+        const catField = document.createElement('div');
+        catField.className = 'field-group';
+        const catLbl = document.createElement('label');
+        catLbl.className = 'field-label';
+        catLbl.textContent = 'Main Category';
+        const catInput = document.createElement('input');
+        catInput.type = 'text';
+        catInput.className = 'setup-input';
+        catInput.placeholder = 'Main Category';
+        catInput.value = cat.name;
+        catInput.oninput = function (e) {
+          cat.name = e.target.value;
+          persistState();
+        };
+        catField.appendChild(catLbl);
+        catField.appendChild(catInput);
+
+        const delCatBtn = document.createElement('button');
+        delCatBtn.type = 'button';
+        delCatBtn.className = 'btn-icon-del';
+        delCatBtn.setAttribute('aria-label', 'Delete category');
+        delCatBtn.innerHTML = '&times;';
+        delCatBtn.onclick = function () {
+          appState.setupCategories = appState.setupCategories.filter(function (c) { return c.id !== cat.id; });
+          renderSetup();
+          persistState();
+        };
+
+        top.appendChild(catField);
+        top.appendChild(delCatBtn);
+        card.appendChild(top);
+
+        const subsWrap = document.createElement('div');
+        subsWrap.className = 'setup-subs-list';
+
+        cat.subcategories.forEach(function (sub) {
+          const row = document.createElement('div');
+          row.className = 'setup-sub-row';
+
+          const subField = document.createElement('div');
+          subField.className = 'field-group';
+          const subLbl = document.createElement('label');
+          subLbl.className = 'field-label';
+          subLbl.textContent = 'Subcategory';
+          const subInput = document.createElement('input');
+          subInput.type = 'text';
+          subInput.className = 'setup-input';
+          subInput.placeholder = 'Subcategory';
+          subInput.value = sub.name;
+          subInput.oninput = function (e) {
+            sub.name = e.target.value;
+            subInput.classList.remove('input-invalid');
+            persistState();
+          };
+          subField.appendChild(subLbl);
+          subField.appendChild(subInput);
+
+          const cntField = document.createElement('div');
+          cntField.className = 'field-group';
+          const cntLbl = document.createElement('label');
+          cntLbl.className = 'field-label';
+          cntLbl.textContent = 'Count';
+          const cntInput = document.createElement('input');
+          cntInput.type = 'number';
+          cntInput.min = '1';
+          cntInput.max = '40';
+          cntInput.className = 'setup-input';
+          cntInput.placeholder = 'Count';
+          cntInput.value = sub.count;
+          cntInput.oninput = function (e) {
+            sub.count = e.target.value;
+            cntInput.classList.remove('input-invalid');
+            persistState();
+          };
+          cntField.appendChild(cntLbl);
+          cntField.appendChild(cntInput);
+
+          const delSubBtn = document.createElement('button');
+          delSubBtn.type = 'button';
+          delSubBtn.className = 'btn-icon-del';
+          delSubBtn.setAttribute('aria-label', 'Delete subcategory');
+          delSubBtn.innerHTML = '&times;';
+          delSubBtn.onclick = function () {
+            cat.subcategories = cat.subcategories.filter(function (s) { return s.id !== sub.id; });
+            renderSetup();
+            persistState();
+          };
+
+          row.appendChild(subField);
+          row.appendChild(cntField);
+          row.appendChild(delSubBtn);
+          subsWrap.appendChild(row);
+        });
+
+        card.appendChild(subsWrap);
+
+        const catActs = document.createElement('div');
+        catActs.className = 'setup-cat-actions';
+        const addSubBtn = document.createElement('button');
+        addSubBtn.type = 'button';
+        addSubBtn.className = 'btn-pill btn-ghost';
+        addSubBtn.textContent = '+ Subcategory';
+        addSubBtn.onclick = function () {
+          cat.subcategories.push({ id: uid('sub'), name: '', count: '' });
+          renderSetup();
+          persistState();
+        };
+        catActs.appendChild(addSubBtn);
+        card.appendChild(catActs);
+
+        catList.appendChild(card);
+      });
+
+      teamList.innerHTML = '';
+      appState.setupTeams.forEach(function (team) {
+        const chip = document.createElement('div');
+        chip.className = 'setup-team-chip';
+        const span = document.createElement('span');
+        span.className = 'setup-team-name';
+        span.textContent = team.name;
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn-icon-del';
+        delBtn.setAttribute('aria-label', 'Delete team');
+        delBtn.innerHTML = '&times;';
+        delBtn.onclick = function () {
+          appState.setupTeams = appState.setupTeams.filter(function (t) { return t.id !== team.id; });
+          renderSetup();
+          persistState();
+        };
+        chip.appendChild(span);
+        chip.appendChild(delBtn);
+        teamList.appendChild(chip);
+      });
+    }
+
+    function addSetupCategory() {
+      const err = document.getElementById('setup-error-msg');
+      if (err) err.textContent = '';
+      appState.setupCategories.push({
+        id: uid('cat'),
+        name: '',
+        subcategories: [{ id: uid('sub'), name: '', count: '' }]
+      });
+      renderSetup();
+      persistState();
+    }
+
+    function addSetupTeam() {
+      const input = document.getElementById('team-name-input');
+      const err = document.getElementById('setup-error-msg');
+      if (!input) return;
+      const val = input.value.trim();
+      if (!val) {
+        input.classList.add('input-invalid');
+        input.focus();
+        return;
+      }
+      input.classList.remove('input-invalid');
+      if (err) err.textContent = '';
+      appState.setupTeams.push({ id: uid('team'), name: val });
+      input.value = '';
+      input.focus();
+      renderSetup();
+      persistState();
+    }
+
+    function handleTeamInputKey(event) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        addSetupTeam();
+      }
+    }
+
+    function startGame() {
+      const err = document.getElementById('setup-error-msg');
+      const teamInput = document.getElementById('team-name-input');
+      if (teamInput && teamInput.value.trim()) {
+        appState.setupTeams.push({ id: uid('team'), name: teamInput.value.trim() });
+        teamInput.value = '';
+        renderSetup();
+      }
+
+      const builtCategories = [];
+      for (const cat of appState.setupCategories) {
+        const subs = [];
+        for (const sub of cat.subcategories) {
+          const sName = String(sub.name || '').trim();
+          const cnt = parseInt(sub.count, 10);
+          if (sName && cnt > 0) {
+            subs.push({
+              id: sub.id || uid('sub'),
+              name: sName,
+              tokens: Array.from({ length: Math.min(cnt, 40) }, function (_, idx) {
+                return { id: `${sub.id}_q${idx}`, used: false };
+              })
+            });
+          }
+        }
+        if (subs.length > 0) {
+          builtCategories.push({
+            id: cat.id || uid('cat'),
+            name: String(cat.name || '').trim(),
+            subcategories: subs
+          });
+        }
+      }
+
+      if (builtCategories.length === 0) {
+        if (err) err.textContent = 'Add Category + Subcategory + Count';
+        return;
+      }
+      if (appState.setupTeams.length === 0) {
+        if (err) err.textContent = 'Add Team / Player';
+        if (teamInput) teamInput.classList.add('input-invalid');
+        return;
+      }
+
+      if (err) err.textContent = '';
+      appState.categories = builtCategories;
+      appState.teams = appState.setupTeams.map(function (t) {
+        return { id: t.id, name: t.name, score: 0 };
+      });
+      appState.history = [];
+      appState.buzzQueue = [];
+      appState.roomId = createRoomCode();
+      appState.screen = 'board';
+
+      showScreen('board');
+      renderBoard();
+      initHostChannel(appState.roomId);
+      persistState();
+      openQrModal();
+    }
+
+    /* ============================================================
+       HOST GAME BOARD RENDERING & SCALING
+       ============================================================ */
+    function showScreen(name) {
+      const setupEl = document.getElementById('setup-view');
+      const boardEl = document.getElementById('board-view');
+      const playerEl = document.getElementById('player-view');
+      if (setupEl) setupEl.classList.toggle('hidden', name !== 'setup');
+      if (boardEl) boardEl.classList.toggle('hidden', name !== 'board');
+      if (playerEl) playerEl.classList.toggle('hidden', name !== 'player');
+    }
+
+    function renderBoard() {
+      renderTeamsBar();
+      renderCategoriesGrid();
+      updateUndoButton();
+      requestAnimationFrame(fitBoardToViewport);
+    }
+
+    function renderTeamsBar() {
+      const bar = document.getElementById('teams-bar');
+      if (!bar) return;
+
+      bar.innerHTML = '';
+      appState.teams.forEach(function (team) {
+        const rankIdx = appState.buzzQueue.indexOf(team.id);
+        const card = document.createElement('div');
+        card.className = 'team-card';
+        card.dataset.teamId = team.id;
+        if (rankIdx === 0) card.classList.add('buzz-first');
+
+        if (rankIdx !== -1) {
+          const badge = document.createElement('span');
+          badge.className = rankIdx === 0 ? 'buzz-rank-badge rank-1' : 'buzz-rank-badge rank-other';
+          badge.textContent = String(rankIdx + 1);
+          card.appendChild(badge);
+        }
+
+        const nameEl = document.createElement('div');
+        nameEl.className = 'team-name';
+        nameEl.textContent = team.name;
+
+        const scoreEl = document.createElement('div');
+        scoreEl.className = 'team-score';
+        scoreEl.textContent = String(team.score);
+
+        const actions = document.createElement('div');
+        actions.className = 'team-actions';
+
+        const btn10 = document.createElement('button');
+        btn10.type = 'button';
+        btn10.className = 'score-btn';
+        btn10.textContent = '+10';
+        btn10.onclick = function () {
+          addTeamPoints(team.id, 10, card);
+        };
+
+        const btn15 = document.createElement('button');
+        btn15.type = 'button';
+        btn15.className = 'score-btn score-btn-15';
+        btn15.textContent = '+15';
+        btn15.onclick = function () {
+          addTeamPoints(team.id, 15, card);
+        };
+
+        actions.appendChild(btn10);
+        actions.appendChild(btn15);
+
+        card.appendChild(nameEl);
+        card.appendChild(scoreEl);
+        card.appendChild(actions);
+        bar.appendChild(card);
+      });
+    }
+
+    function renderCategoriesGrid() {
+      const main = document.getElementById('board-main');
+      if (!main) return;
+      main.innerHTML = '';
+
+      appState.categories.forEach(function (cat) {
+        const catCard = document.createElement('section');
+        catCard.className = 'category-card';
+
+        if (cat.name && cat.name.trim() !== '') {
+          const mainBar = document.createElement('div');
+          mainBar.className = 'main-cat-bar';
+          mainBar.textContent = cat.name;
+          catCard.appendChild(mainBar);
+        }
+
+        const stack = document.createElement('div');
+        stack.className = 'subcategories-stack';
+
+        cat.subcategories.forEach(function (sub) {
+          const subRow = document.createElement('div');
+          subRow.className = 'subcategory-row';
+
+          const subBar = document.createElement('div');
+          subBar.className = 'subcategory-bar';
+          subBar.textContent = sub.name;
+
+          const box = document.createElement('div');
+          box.className = 'tokens-box';
+
+          sub.tokens.forEach(function (tok, idx) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'mchadi-token' + (tok.used ? ' is-used' : '');
+            btn.setAttribute('aria-label', `${sub.name} ${idx + 1}`);
+            btn.setAttribute('aria-pressed', tok.used ? 'true' : 'false');
+
+            const mark = document.createElement('span');
+            mark.className = 'used-mark';
+            mark.innerHTML = '&times;';
+            btn.appendChild(mark);
+
+            btn.onclick = function () {
+              toggleQuestionToken(cat.id, sub.id, tok.id);
+            };
+            box.appendChild(btn);
+          });
+
+          subRow.appendChild(subBar);
+          subRow.appendChild(box);
+          stack.appendChild(subRow);
+        });
+
+        catCard.appendChild(stack);
+        main.appendChild(catCard);
+      });
+    }
+
+    function fitBoardToViewport() {
+      const boardView = document.getElementById('board-view');
+      const main = document.getElementById('board-main');
+      const header = document.getElementById('board-header');
+      if (!boardView || boardView.classList.contains('hidden') || !main || !header) return;
+
+      const root = document.documentElement;
+      const teamCount = appState.teams.length;
+
+      // Adapt team card compactness for larger player counts
+      if (teamCount >= 7) {
+        root.style.setProperty('--team-min-w', '116px');
+        root.style.setProperty('--team-pad-y', '7px');
+        root.style.setProperty('--team-pad-x', '10px');
+        root.style.setProperty('--team-score-size', '1.45rem');
+        root.style.setProperty('--team-name-size', '0.82rem');
+      } else if (teamCount >= 5) {
+        root.style.setProperty('--team-min-w', '132px');
+        root.style.setProperty('--team-pad-y', '8px');
+        root.style.setProperty('--team-pad-x', '12px');
+        root.style.setProperty('--team-score-size', '1.65rem');
+        root.style.setProperty('--team-name-size', '0.88rem');
+      } else {
+        root.style.setProperty('--team-min-w', '152px');
+        root.style.setProperty('--team-pad-y', '10px');
+        root.style.setProperty('--team-pad-x', '14px');
+        root.style.setProperty('--team-score-size', '1.85rem');
+        root.style.setProperty('--team-name-size', '0.9375rem');
+      }
+
+      const catCount = appState.categories.length;
+      const baseW = catCount <= 2 ? 380 : catCount === 3 ? 330 : catCount === 4 ? 290 : 255;
+
+      const scales = [1, 0.9, 0.8, 0.72, 0.64, 0.56];
+      for (let i = 0; i < scales.length; i++) {
+        const s = scales[i];
+        root.style.setProperty('--cat-width', `${Math.round(baseW * s)}px`);
+        root.style.setProperty('--cat-gap', `${Math.max(8, Math.round(18 * s))}px`);
+        root.style.setProperty('--sub-gap', `${Math.max(6, Math.round(10 * s))}px`);
+        root.style.setProperty('--box-pad-y', `${Math.max(6, Math.round(12 * s))}px`);
+        root.style.setProperty('--box-pad-x', `${Math.max(8, Math.round(16 * s))}px`);
+        root.style.setProperty('--token-w', `${Math.max(26, Math.round(46 * s))}px`);
+        root.style.setProperty('--token-h', `${Math.max(17, Math.round(30 * s))}px`);
+        root.style.setProperty('--token-gap', `${Math.max(5, Math.round(10 * s))}px`);
+        root.style.setProperty('--cat-font', `${Math.max(0.78, (1.05 * s)).toFixed(2)}rem`);
+        root.style.setProperty('--sub-font', `${Math.max(0.74, (0.9375 * s)).toFixed(2)}rem`);
+
+        if (main.scrollHeight <= main.clientHeight + 2 && main.scrollWidth <= main.clientWidth + 2) {
+          break;
+        }
+      }
+    }
+
+    /* ============================================================
+       DIRECT SCORING, ANIMATIONS & MCHADI CONFETTI BURST
+       ============================================================ */
+    function addTeamPoints(teamId, delta, cardEl) {
+      const team = appState.teams.find(function (t) { return t.id === teamId; });
+      if (!team) return;
+
+      appState.history.push({ type: 'score', teamId: teamId, delta: delta });
+      team.score += delta;
+
+      renderTeamsBar();
+      updateUndoButton();
+      persistState();
+
+      const freshCard = document.querySelector(`.team-card[data-team-id="${teamId}"]`) || cardEl;
+      if (freshCard) {
+        triggerScoreEffects(freshCard, delta);
+      }
+    }
+
+    function triggerScoreEffects(cardEl, delta) {
+      cardEl.classList.remove('anim-pop', 'anim-glow-15');
+      void cardEl.offsetWidth;
+      cardEl.classList.add('anim-pop');
+      if (delta === 15) {
+        cardEl.classList.add('anim-glow-15');
+      }
+
+      const badge = document.createElement('span');
+      badge.className = 'floating-score';
+      badge.textContent = `+${delta}`;
+      cardEl.appendChild(badge);
+      setTimeout(function () {
+        if (badge.parentNode) badge.parentNode.removeChild(badge);
+      }, 950);
+
+      if (delta === 15) {
+        spawnMchadiConfetti(cardEl);
+      }
+    }
+
+    function spawnMchadiConfetti(cardEl) {
+      const count = 12;
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('span');
+        p.className = 'mchadi-particle';
+        const angle = -Math.PI * 0.92 + (i / (count - 1)) * Math.PI * 0.84 + (Math.random() - 0.5) * 0.2;
+        const dist = 46 + Math.random() * 44;
+        const tx = Math.cos(angle) * dist;
+        const ty = Math.sin(angle) * dist - 14;
+        const rot = (Math.random() > 0.5 ? 1 : -1) * (90 + Math.random() * 190);
+        const dur = 820 + Math.round(Math.random() * 260);
+
+        p.style.setProperty('--tx', `${tx.toFixed(1)}px`);
+        p.style.setProperty('--ty', `${ty.toFixed(1)}px`);
+        p.style.setProperty('--rot', `${rot.toFixed(0)}deg`);
+        p.style.setProperty('--burst-dur', `${dur}ms`);
+        p.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 18" width="24" height="15" aria-hidden="true"><path d="M14 1.5C21.5 1.5 26.5 4.7 26.5 9C26.5 13.3 21.5 16.5 14 16.5C6.5 16.5 1.5 13.3 1.5 9C1.5 4.7 6.5 1.5 14 1.5Z" fill="var(--primary)" stroke="var(--outline)" stroke-width="2.2"/></svg>`;
+
+        cardEl.appendChild(p);
+        setTimeout(function () {
+          if (p.parentNode) p.parentNode.removeChild(p);
+        }, dur + 40);
+      }
+    }
+
+    function toggleQuestionToken(catId, subId, tokenId) {
+      const cat = appState.categories.find(function (c) { return c.id === catId; });
+      if (!cat) return;
+      const sub = cat.subcategories.find(function (s) { return s.id === subId; });
+      if (!sub) return;
+      const tok = sub.tokens.find(function (t) { return t.id === tokenId; });
+      if (!tok) return;
+
+      const prevUsed = tok.used;
+      tok.used = !prevUsed;
+      appState.history.push({
+        type: 'token',
+        catId: catId,
+        subId: subId,
+        tokenId: tokenId,
+        prevUsed: prevUsed
+      });
+
+      renderCategoriesGrid();
+      updateUndoButton();
+      persistState();
+      checkGameCompletion();
+    }
+
+    function handleUndo() {
+      if (appState.screen !== 'board' || appState.history.length === 0) return;
+      const last = appState.history.pop();
+      if (last.type === 'score') {
+        const team = appState.teams.find(function (t) { return t.id === last.teamId; });
+        if (team) team.score -= last.delta;
+        renderTeamsBar();
+      } else if (last.type === 'token') {
+        const cat = appState.categories.find(function (c) { return c.id === last.catId; });
+        const sub = cat && cat.subcategories.find(function (s) { return s.id === last.subId; });
+        const tok = sub && sub.tokens.find(function (t) { return t.id === last.tokenId; });
+        if (tok) tok.used = last.prevUsed;
+        renderCategoriesGrid();
+        closeLeaderboardModal();
+      }
+      updateUndoButton();
+      persistState();
+    }
+
+    function updateUndoButton() {
+      const btn = document.getElementById('btn-undo');
+      if (btn) btn.disabled = appState.history.length === 0;
+    }
+
+    function handleUnbuzz() {
+      appState.buzzQueue = [];
+      renderTeamsBar();
+      broadcastHostSync();
+      persistState();
+    }
+
+    /* ============================================================
+       END GAME LEADERBOARD MODAL (Tie-Aware)
+       ============================================================ */
+    function checkGameCompletion() {
+      let total = 0;
+      let used = 0;
+      appState.categories.forEach(function (cat) {
+        cat.subcategories.forEach(function (sub) {
+          sub.tokens.forEach(function (tok) {
+            total += 1;
+            if (tok.used) used += 1;
+          });
+        });
+      });
+      if (total > 0 && used === total) {
+        openLeaderboardModal();
+      }
+    }
+
+    function openLeaderboardModal() {
+      const modal = document.getElementById('leaderboard-modal');
+      const list = document.getElementById('leaderboard-list');
+      if (!modal || !list) return;
+
+      const sorted = appState.teams.slice().sort(function (a, b) {
+        return b.score - a.score;
+      });
+
+      list.innerHTML = '';
+      let currentRank = 1;
+      sorted.forEach(function (team, idx) {
+        if (idx > 0 && team.score < sorted[idx - 1].score) {
+          currentRank = idx + 1;
+        }
+        const row = document.createElement('div');
+        row.className = 'lb-row';
+        if (currentRank === 1) row.classList.add('place-1');
+        else if (currentRank === 2) row.classList.add('place-2');
+        else if (currentRank === 3) row.classList.add('place-3');
+
+        const rankEl = document.createElement('span');
+        rankEl.className = 'lb-rank';
+        rankEl.textContent = String(currentRank);
+
+        const nameEl = document.createElement('span');
+        nameEl.className = 'lb-name';
+        nameEl.textContent = team.name;
+
+        const scoreEl = document.createElement('span');
+        scoreEl.className = 'lb-score';
+        scoreEl.textContent = String(team.score);
+
+        row.appendChild(rankEl);
+        row.appendChild(nameEl);
+        row.appendChild(scoreEl);
+        list.appendChild(row);
+      });
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeLeaderboardModal() {
+      const modal = document.getElementById('leaderboard-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    /* ============================================================
+       QR, NEW GAME & BUZZER PREVIEW MODALS
+       ============================================================ */
+    function getRoomShareUrl() {
+      const base = window.location.href.split('?')[0].split('#')[0];
+      if (!base || base.startsWith('about:')) {
+        return `?room=${appState.roomId}`;
+      }
+      return `${base}?room=${appState.roomId}`;
+    }
+
+    function openQrModal() {
+      const modal = document.getElementById('qr-modal');
+      const frame = document.getElementById('qr-frame');
+      const linkText = document.getElementById('room-link-text');
+      const copyBtn = document.getElementById('btn-copy-link');
+      if (!modal || !frame || !linkText) return;
+
+      const shareUrl = getRoomShareUrl();
+      frame.innerHTML = QRGen.toSvgString(shareUrl);
+      linkText.textContent = `?room=${appState.roomId}`;
+      if (copyBtn) copyBtn.textContent = 'Copy';
+      modal.classList.remove('hidden');
+    }
+
+    function closeQrModal() {
+      const modal = document.getElementById('qr-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function copyRoomLink() {
+      const copyBtn = document.getElementById('btn-copy-link');
+      const shareUrl = getRoomShareUrl();
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(shareUrl).then(function () {
+          if (copyBtn) copyBtn.textContent = 'Copied';
+        }).catch(function () {});
+      }
+    }
+
+    function openNewGameModal() {
+      const modal = document.getElementById('confirm-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeNewGameModal() {
+      const modal = document.getElementById('confirm-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function confirmNewGame() {
+      closeNewGameModal();
+      closeLeaderboardModal();
+      closeQrModal();
+      closeBuzzerPreview();
+
+      if (roomChannel) {
+        roomChannel.close();
+        roomChannel = null;
+      }
+
+      appState = {
+        screen: 'setup',
+        roomId: '',
+        setupCategories: [],
+        setupTeams: [],
+        categories: [],
+        teams: [],
+        history: [],
+        buzzQueue: []
+      };
+
+      showScreen('setup');
+      renderSetup();
+      persistState();
+    }
+
+    function handleBackdropClose(event, modalId) {
+      if (event.target && event.target.id === modalId) {
+        const modal = document.getElementById(modalId);
+        if (modal) modal.classList.add('hidden');
+      }
+    }
+
+    /* ============================================================
+       IN-PAGE MOBILE BUZZER PREVIEW (Connected to Host Queue)
+       ============================================================ */
+    function openBuzzerPreview() {
+      closeQrModal();
+      simState.selectedTeamId = '';
+      simState.locked = false;
+      renderSimView();
+      const modal = document.getElementById('sim-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeBuzzerPreview() {
+      const modal = document.getElementById('sim-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function syncSimWithHost() {
+      if (!simState.selectedTeamId) return;
+      simState.locked = appState.buzzQueue.includes(simState.selectedTeamId);
+      const btn = document.getElementById('sim-buzzer-btn');
+      if (btn) {
+        btn.classList.toggle('is-locked', simState.locked);
+        btn.disabled = simState.locked;
+      }
+    }
+
+    function renderSimView() {
+      const selectStage = document.getElementById('sim-select-stage');
+      const buzzerStage = document.getElementById('sim-buzzer-stage');
+      const badge = document.getElementById('sim-team-badge');
+      const btn = document.getElementById('sim-buzzer-btn');
+      if (!selectStage || !buzzerStage) return;
+
+      if (!simState.selectedTeamId) {
+        selectStage.classList.remove('hidden');
+        buzzerStage.classList.add('hidden');
+        selectStage.innerHTML = '';
+        appState.teams.forEach(function (team) {
+          const tBtn = document.createElement('button');
+          tBtn.type = 'button';
+          tBtn.className = 'player-team-btn';
+          tBtn.textContent = team.name;
+          tBtn.onclick = function () {
+            ensureAudio();
+            simState.selectedTeamId = team.id;
+            syncSimWithHost();
+            renderSimView();
+          };
+          selectStage.appendChild(tBtn);
+        });
+      } else {
+        selectStage.classList.add('hidden');
+        buzzerStage.classList.remove('hidden');
+        const chosen = appState.teams.find(function (t) { return t.id === simState.selectedTeamId; });
+        if (badge) badge.textContent = chosen ? chosen.name : '';
+        if (btn) {
+          btn.classList.toggle('is-locked', simState.locked);
+          btn.disabled = simState.locked;
+        }
+      }
+    }
+
+    function handleSimBuzz() {
+      if (!simState.selectedTeamId || simState.locked) return;
+      playMobileBuzzTone();
+      simState.locked = true;
+      renderSimView();
+      registerTeamBuzz(simState.selectedTeamId);
+    }
+
+    /* ============================================================
+       STANDALONE PLAYER MODE (?room=<ROOM_ID>)
+       ============================================================ */
+    function initPlayerMode(roomId) {
+      playerState.roomId = roomId;
+      showScreen('player');
+      renderPlayerStages();
+
+      if (typeof BroadcastChannel !== 'undefined') {
+        roomChannel = new BroadcastChannel(`mchadi-room-${roomId}`);
+        roomChannel.onmessage = function (ev) {
+          const msg = ev.data;
+          if (!msg || msg.type !== 'HOST_SYNC') return;
+          playerState.teams = Array.isArray(msg.teams) ? msg.teams : [];
+          const q = Array.isArray(msg.buzzQueue) ? msg.buzzQueue : [];
+          if (playerState.selectedTeamId) {
+            playerState.locked = q.includes(playerState.selectedTeamId);
+          }
+          renderPlayerStages();
+        };
+        roomChannel.postMessage({ type: 'PLAYER_HELLO' });
+      }
+    }
+
+    function renderPlayerStages() {
+      const selectStage = document.getElementById('player-select-stage');
+      const buzzerStage = document.getElementById('player-buzzer-stage');
+      const badge = document.getElementById('player-team-badge');
+      const btn = document.getElementById('mchadi-buzzer-btn');
+      if (!selectStage || !buzzerStage) return;
+
+      if (!playerState.selectedTeamId) {
+        selectStage.classList.remove('hidden');
+        buzzerStage.classList.add('hidden');
+        selectStage.innerHTML = '';
+        playerState.teams.forEach(function (team) {
+          const tBtn = document.createElement('button');
+          tBtn.type = 'button';
+          tBtn.className = 'player-team-btn';
+          tBtn.textContent = team.name;
+          tBtn.onclick = function () {
+            ensureAudio();
+            playerState.selectedTeamId = team.id;
+            renderPlayerStages();
+          };
+          selectStage.appendChild(tBtn);
+        });
+      } else {
+        selectStage.classList.add('hidden');
+        buzzerStage.classList.remove('hidden');
+        const chosen = playerState.teams.find(function (t) { return t.id === playerState.selectedTeamId; });
+        if (badge) badge.textContent = chosen ? chosen.name : '';
+        if (btn) {
+          btn.classList.toggle('is-locked', playerState.locked);
+          btn.disabled = playerState.locked;
+        }
+      }
+    }
+
+    function handlePlayerBuzz() {
+      if (!playerState.selectedTeamId || playerState.locked) return;
+      playMobileBuzzTone();
+      playerState.locked = true;
+      renderPlayerStages();
+      if (roomChannel) {
+        roomChannel.postMessage({
+          type: 'PLAYER_BUZZ',
+          teamId: playerState.selectedTeamId
+        });
+      }
+    }
+
+    /* ============================================================
+       BOOTSTRAP & KEYBOARD SHORTCUTS
+       ============================================================ */
+    document.addEventListener('keydown', function (event) {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z') {
+        if (appState.screen === 'board') {
+          event.preventDefault();
+          handleUndo();
+        }
+      }
+    });
+
+    window.addEventListener('resize', function () {
+      if (appState.screen === 'board') {
+        requestAnimationFrame(fitBoardToViewport);
+      }
+    });
+
+    async function boot() {
+      const params = new URLSearchParams(window.location.search);
+      const roomParam = params.get('room');
+
+      if (roomParam && roomParam.trim() !== '') {
+        initPlayerMode(roomParam.trim());
+      } else {
+        await restoreState();
+        if (appState.screen === 'board' && appState.categories.length > 0 && appState.teams.length > 0) {
+          showScreen('board');
+          renderBoard();
+          initHostChannel(appState.roomId || createRoomCode());
+          checkGameCompletion();
+        } else {
+          appState.screen = 'setup';
+          showScreen('setup');
+          renderSetup();
+        }
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    boot();
+  </script>
+</body>
+</html>
