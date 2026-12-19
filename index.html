@@ -7,6 +7,7 @@
   <meta name="design-style" content="sticker">
   <title>მჭადის სახელი</title>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800;900&family=Noto+Sans+Georgian:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <style>
     :root {
       color-scheme: light;
@@ -928,12 +929,12 @@
     .room-link-text {
       font-family: var(--font-label);
       font-weight: 800;
-      font-size: 0.84rem;
+      font-size: 0.78rem;
       color: var(--on-surface);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      max-width: 230px;
+      max-width: 260px;
     }
 
     .modal-actions {
@@ -1021,7 +1022,7 @@
        ============================================================ */
     .player-view {
       width: 100vw;
-      min-height: 100vh;
+      min-height: 100dvh;
       background-color: var(--background);
       display: flex;
       flex-direction: column;
@@ -1033,6 +1034,14 @@
       user-select: none;
       -webkit-user-select: none;
       -webkit-tap-highlight-color: transparent;
+    }
+
+    .player-status {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      opacity: 0.85;
+      text-align: center;
     }
 
     .player-team-list {
@@ -1195,32 +1204,15 @@
     }
 
     @keyframes floatScoreUp {
-      0% {
-        opacity: 0;
-        transform: translate(-50%, 6px) scale(0.75);
-      }
-      18% {
-        opacity: 1;
-        transform: translate(-50%, -10px) scale(1.06);
-      }
-      100% {
-        opacity: 0;
-        transform: translate(-50%, -46px) scale(0.95);
-      }
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.75); }
+      18% { opacity: 1; transform: translate(-50%, -10px) scale(1.06); }
+      100% { opacity: 0; transform: translate(-50%, -46px) scale(0.95); }
     }
 
     @keyframes mchadiBurst {
-      0% {
-        opacity: 1;
-        transform: translate(-50%, 0) rotate(0deg) scale(0.7);
-      }
-      25% {
-        opacity: 1;
-      }
-      100% {
-        opacity: 0;
-        transform: translate(calc(-50% + var(--tx, 0px)), var(--ty, -60px)) rotate(var(--rot, 160deg)) scale(0.92);
-      }
+      0% { opacity: 1; transform: translate(-50%, 0) rotate(0deg) scale(0.7); }
+      25% { opacity: 1; }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--tx, 0px)), var(--ty, -60px)) rotate(var(--rot, 160deg)) scale(0.92); }
     }
 
     @keyframes fadeIn {
@@ -1234,26 +1226,14 @@
     }
 
     @media (max-width: 780px) {
-      .setup-grid {
-        grid-template-columns: 1fr;
-      }
+      .setup-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 640px) {
-      .setup-view {
-        padding: var(--space-md);
-      }
-      .setup-sub-row {
-        grid-template-columns: minmax(0, 1fr) 78px 38px;
-      }
-      .board-header {
-        padding: max(48px, 6vh) var(--space-sm) var(--space-xs);
-        flex-wrap: wrap;
-        justify-content: center;
-      }
-      .board-main {
-        padding: var(--space-xs) var(--space-sm) var(--space-sm);
-      }
+      .setup-view { padding: var(--space-md); }
+      .setup-sub-row { grid-template-columns: minmax(0, 1fr) 78px 38px; }
+      .board-header { padding: max(48px, 6vh) var(--space-sm) var(--space-xs); flex-wrap: wrap; justify-content: center; }
+      .board-main { padding: var(--space-xs) var(--space-sm) var(--space-sm); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1274,7 +1254,6 @@
     </div>
 
     <div class="setup-grid">
-      <!-- Step 1: Categories & Subcategories -->
       <section class="setup-panel">
         <div class="panel-head">
           <h2 class="panel-title">Categories</h2>
@@ -1283,7 +1262,6 @@
         <div id="setup-categories-list" class="setup-categories-list"></div>
       </section>
 
-      <!-- Step 2: Teams / Players -->
       <section class="setup-panel">
         <div class="panel-head">
           <h2 class="panel-title">Teams</h2>
@@ -1324,6 +1302,7 @@
   <!-- ================= MOBILE PLAYER VIEW (?room=...) ================= -->
   <div id="player-view" class="player-view hidden">
     <div class="brand-oval">მჭადის სახელი</div>
+    <div id="player-status" class="player-status hidden">Connecting...</div>
 
     <div id="player-select-stage" class="player-team-list hidden"></div>
 
@@ -1390,12 +1369,9 @@
     </div>
   </div>
 
-  <api-shim></api-shim>
-
   <script>
     /* ============================================================
        PURE-JS QR CODE GENERATOR (Zero External Dependencies)
-       Supports Byte Mode, EC Level M, Versions 1..10
        ============================================================ */
     const QRGen = (function () {
       const EC_M_BLOCKS = [
@@ -1618,7 +1594,6 @@
           up = !up;
         }
 
-        // Format info for EC Level M (00) + Mask 0 (000) -> 101010000010010
         const fmt = 0b101010000010010;
         const fmtBits = [];
         for (let i = 14; i >= 0; i--) fmtBits.push((fmt >> i) & 1);
@@ -1653,7 +1628,7 @@
             }
           }
         }
-        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vb} ${vb}" shape-rendering="crispEdges" aria-hidden="true"><rect width="${vb}" height="${vb}" fill="var(--surface-container-low)"/><g fill="var(--on-surface)">${rects}</g></svg>`;
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vb} ${vb}" shape-rendering="crispEdges" aria-hidden="true"><rect width="${vb}" height="${vb}" fill="#FFFFFF"/><g fill="#002060">${rects}</g></svg>`;
       }
 
       return { toSvgString };
@@ -1667,12 +1642,8 @@
     function ensureAudio() {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return null;
-      if (!audioCtx) {
-        audioCtx = new Ctx();
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(function () {});
-      }
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(function () {});
       return audioCtx;
     }
 
@@ -1732,8 +1703,10 @@
     }
 
     /* ============================================================
-       APPLICATION STATE & PERSISTENCE
+       APPLICATION STATE & PERSISTENCE (localStorage)
        ============================================================ */
+    const STORAGE_KEY = 'mchadi_trivia_state_v2';
+
     let appState = {
       screen: 'setup',
       roomId: '',
@@ -1757,7 +1730,11 @@
       locked: false
     };
 
+    let peerInstance = null;
+    let hostConnections = [];
+    let playerConn = null;
     let roomChannel = null;
+    let retryTimer = null;
     let idCounter = 1;
 
     function uid(prefix) {
@@ -1774,77 +1751,122 @@
       return code;
     }
 
-    async function persistState() {
-      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
-        try {
-          await window.notebookAppApi.setAppState({
-            screen: appState.screen,
-            roomId: appState.roomId,
-            setupCategories: appState.setupCategories,
-            setupTeams: appState.setupTeams,
-            categories: appState.categories,
-            teams: appState.teams,
-            history: appState.history,
-            buzzQueue: appState.buzzQueue
-          });
-        } catch (err) {
-          /* Ignore persistence failures gracefully */
-        }
+    function peerIdForRoom(roomId) {
+      return `mchadi-saxeli-${roomId}`;
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          screen: appState.screen,
+          roomId: appState.roomId,
+          setupCategories: appState.setupCategories,
+          setupTeams: appState.setupTeams,
+          categories: appState.categories,
+          teams: appState.teams,
+          history: appState.history,
+          buzzQueue: appState.buzzQueue
+        }));
+      } catch (err) {
+        /* Ignore storage errors */
       }
     }
 
-    async function restoreState() {
-      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
-        try {
-          const saved = await window.notebookAppApi.getAppState();
-          if (saved && typeof saved === 'object') {
-            appState.screen = saved.screen === 'board' ? 'board' : 'setup';
-            appState.roomId = saved.roomId || '';
-            appState.setupCategories = Array.isArray(saved.setupCategories) ? saved.setupCategories : [];
-            appState.setupTeams = Array.isArray(saved.setupTeams) ? saved.setupTeams : [];
-            appState.categories = Array.isArray(saved.categories) ? saved.categories : [];
-            appState.teams = Array.isArray(saved.teams) ? saved.teams : [];
-            appState.history = Array.isArray(saved.history) ? saved.history : [];
-            appState.buzzQueue = Array.isArray(saved.buzzQueue) ? saved.buzzQueue : [];
-          }
-        } catch (err) {
-          /* Ignore restore failures */
+    function restoreState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (saved && typeof saved === 'object') {
+          appState.screen = saved.screen === 'board' ? 'board' : 'setup';
+          appState.roomId = saved.roomId || '';
+          appState.setupCategories = Array.isArray(saved.setupCategories) ? saved.setupCategories : [];
+          appState.setupTeams = Array.isArray(saved.setupTeams) ? saved.setupTeams : [];
+          appState.categories = Array.isArray(saved.categories) ? saved.categories : [];
+          appState.teams = Array.isArray(saved.teams) ? saved.teams : [];
+          appState.history = Array.isArray(saved.history) ? saved.history : [];
+          appState.buzzQueue = Array.isArray(saved.buzzQueue) ? saved.buzzQueue : [];
         }
+      } catch (err) {
+        /* Ignore restore errors */
       }
     }
 
     /* ============================================================
-       BROADCAST CHANNEL SYNC (HOST <-> PLAYER)
+       HOST NETWORKING (PeerJS + BroadcastChannel fallback)
        ============================================================ */
-    function initHostChannel(roomId) {
+    function initHostNetworking(roomId) {
+      if (peerInstance) {
+        try { peerInstance.destroy(); } catch (e) {}
+        peerInstance = null;
+      }
+      hostConnections = [];
+
       if (roomChannel) {
         roomChannel.close();
         roomChannel = null;
       }
-      if (typeof BroadcastChannel === 'undefined' || !roomId) return;
-      roomChannel = new BroadcastChannel(`mchadi-room-${roomId}`);
-      roomChannel.onmessage = function (ev) {
-        const msg = ev.data;
-        if (!msg || typeof msg !== 'object') return;
-        if (msg.type === 'PLAYER_HELLO') {
-          broadcastHostSync();
-        } else if (msg.type === 'PLAYER_BUZZ' && msg.teamId) {
-          registerTeamBuzz(msg.teamId);
+      if (typeof BroadcastChannel !== 'undefined' && roomId) {
+        roomChannel = new BroadcastChannel(`mchadi-room-${roomId}`);
+        roomChannel.onmessage = function (ev) {
+          handleIncomingHostMessage(ev.data);
+        };
+      }
+
+      if (typeof Peer !== 'undefined' && roomId) {
+        try {
+          peerInstance = new Peer(peerIdForRoom(roomId));
+          peerInstance.on('connection', function (conn) {
+            hostConnections.push(conn);
+            conn.on('open', function () {
+              conn.send(buildHostSyncPayload());
+            });
+            conn.on('data', function (data) {
+              handleIncomingHostMessage(data, conn);
+            });
+            conn.on('close', function () {
+              hostConnections = hostConnections.filter(function (c) { return c !== conn; });
+            });
+          });
+        } catch (err) {
+          /* Ignore PeerJS init errors */
         }
-      };
-      broadcastHostSync();
+      }
     }
 
-    function broadcastHostSync() {
-      const payload = {
+    function buildHostSyncPayload() {
+      return {
         type: 'HOST_SYNC',
         roomId: appState.roomId,
         teams: appState.teams.map(function (t) { return { id: t.id, name: t.name }; }),
         buzzQueue: appState.buzzQueue.slice()
       };
+    }
+
+    function handleIncomingHostMessage(msg, sourceConn) {
+      if (!msg || typeof msg !== 'object') return;
+      if (msg.type === 'PLAYER_HELLO' || msg.type === 'REQUEST_TEAMS') {
+        const payload = buildHostSyncPayload();
+        if (sourceConn && sourceConn.open) {
+          sourceConn.send(payload);
+        } else {
+          broadcastHostSync();
+        }
+      } else if (msg.type === 'PLAYER_BUZZ' && msg.teamId) {
+        registerTeamBuzz(msg.teamId);
+      }
+    }
+
+    function broadcastHostSync() {
+      const payload = buildHostSyncPayload();
       if (roomChannel) {
         roomChannel.postMessage(payload);
       }
+      hostConnections.forEach(function (conn) {
+        if (conn && conn.open) {
+          try { conn.send(payload); } catch (e) {}
+        }
+      });
       syncSimWithHost();
     }
 
@@ -1866,7 +1888,7 @@
     }
 
     /* ============================================================
-       SETUP SCREEN LOGIC (Blank Minimalist Template)
+       SETUP SCREEN LOGIC
        ============================================================ */
     function renderSetup() {
       const catList = document.getElementById('setup-categories-list');
@@ -2111,7 +2133,7 @@
 
       showScreen('board');
       renderBoard();
-      initHostChannel(appState.roomId);
+      initHostNetworking(appState.roomId);
       persistState();
       openQrModal();
     }
@@ -2169,17 +2191,13 @@
         btn10.type = 'button';
         btn10.className = 'score-btn';
         btn10.textContent = '+10';
-        btn10.onclick = function () {
-          addTeamPoints(team.id, 10, card);
-        };
+        btn10.onclick = function () { addTeamPoints(team.id, 10, card); };
 
         const btn15 = document.createElement('button');
         btn15.type = 'button';
         btn15.className = 'score-btn score-btn-15';
         btn15.textContent = '+15';
-        btn15.onclick = function () {
-          addTeamPoints(team.id, 15, card);
-        };
+        btn15.onclick = function () { addTeamPoints(team.id, 15, card); };
 
         actions.appendChild(btn10);
         actions.appendChild(btn15);
@@ -2258,7 +2276,6 @@
       const root = document.documentElement;
       const teamCount = appState.teams.length;
 
-      // Adapt team card compactness for larger player counts
       if (teamCount >= 7) {
         root.style.setProperty('--team-min-w', '116px');
         root.style.setProperty('--team-pad-y', '7px');
@@ -2317,18 +2334,14 @@
       persistState();
 
       const freshCard = document.querySelector(`.team-card[data-team-id="${teamId}"]`) || cardEl;
-      if (freshCard) {
-        triggerScoreEffects(freshCard, delta);
-      }
+      if (freshCard) triggerScoreEffects(freshCard, delta);
     }
 
     function triggerScoreEffects(cardEl, delta) {
       cardEl.classList.remove('anim-pop', 'anim-glow-15');
       void cardEl.offsetWidth;
       cardEl.classList.add('anim-pop');
-      if (delta === 15) {
-        cardEl.classList.add('anim-glow-15');
-      }
+      if (delta === 15) cardEl.classList.add('anim-glow-15');
 
       const badge = document.createElement('span');
       badge.className = 'floating-score';
@@ -2338,9 +2351,7 @@
         if (badge.parentNode) badge.parentNode.removeChild(badge);
       }, 950);
 
-      if (delta === 15) {
-        spawnMchadiConfetti(cardEl);
-      }
+      if (delta === 15) spawnMchadiConfetti(cardEl);
     }
 
     function spawnMchadiConfetti(cardEl) {
@@ -2359,7 +2370,7 @@
         p.style.setProperty('--ty', `${ty.toFixed(1)}px`);
         p.style.setProperty('--rot', `${rot.toFixed(0)}deg`);
         p.style.setProperty('--burst-dur', `${dur}ms`);
-        p.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 18" width="24" height="15" aria-hidden="true"><path d="M14 1.5C21.5 1.5 26.5 4.7 26.5 9C26.5 13.3 21.5 16.5 14 16.5C6.5 16.5 1.5 13.3 1.5 9C1.5 4.7 6.5 1.5 14 1.5Z" fill="var(--primary)" stroke="var(--outline)" stroke-width="2.2"/></svg>`;
+        p.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 18" width="24" height="15" aria-hidden="true"><path d="M14 1.5C21.5 1.5 26.5 4.7 26.5 9C26.5 13.3 21.5 16.5 14 16.5C6.5 16.5 1.5 13.3 1.5 9C1.5 4.7 6.5 1.5 14 1.5Z" fill="#FFC700" stroke="#002060" stroke-width="2.2"/></svg>`;
 
         cardEl.appendChild(p);
         setTimeout(function () {
@@ -2437,9 +2448,7 @@
           });
         });
       });
-      if (total > 0 && used === total) {
-        openLeaderboardModal();
-      }
+      if (total > 0 && used === total) openLeaderboardModal();
     }
 
     function openLeaderboardModal() {
@@ -2447,16 +2456,12 @@
       const list = document.getElementById('leaderboard-list');
       if (!modal || !list) return;
 
-      const sorted = appState.teams.slice().sort(function (a, b) {
-        return b.score - a.score;
-      });
+      const sorted = appState.teams.slice().sort(function (a, b) { return b.score - a.score; });
 
       list.innerHTML = '';
       let currentRank = 1;
       sorted.forEach(function (team, idx) {
-        if (idx > 0 && team.score < sorted[idx - 1].score) {
-          currentRank = idx + 1;
-        }
+        if (idx > 0 && team.score < sorted[idx - 1].score) currentRank = idx + 1;
         const row = document.createElement('div');
         row.className = 'lb-row';
         if (currentRank === 1) row.classList.add('place-1');
@@ -2493,10 +2498,7 @@
        QR, NEW GAME & BUZZER PREVIEW MODALS
        ============================================================ */
     function getRoomShareUrl() {
-      const base = window.location.href.split('?')[0].split('#')[0];
-      if (!base || base.startsWith('about:')) {
-        return `?room=${appState.roomId}`;
-      }
+      const base = window.location.origin + window.location.pathname;
       return `${base}?room=${appState.roomId}`;
     }
 
@@ -2508,8 +2510,9 @@
       if (!modal || !frame || !linkText) return;
 
       const shareUrl = getRoomShareUrl();
+      frame.innerHTML = '';
       frame.innerHTML = QRGen.toSvgString(shareUrl);
-      linkText.textContent = `?room=${appState.roomId}`;
+      linkText.textContent = shareUrl;
       if (copyBtn) copyBtn.textContent = 'Copy';
       modal.classList.remove('hidden');
     }
@@ -2549,6 +2552,11 @@
         roomChannel.close();
         roomChannel = null;
       }
+      if (peerInstance) {
+        try { peerInstance.destroy(); } catch (e) {}
+        peerInstance = null;
+      }
+      hostConnections = [];
 
       appState = {
         screen: 'setup',
@@ -2574,7 +2582,7 @@
     }
 
     /* ============================================================
-       IN-PAGE MOBILE BUZZER PREVIEW (Connected to Host Queue)
+       IN-PAGE MOBILE BUZZER PREVIEW
        ============================================================ */
     function openBuzzerPreview() {
       closeQrModal();
@@ -2645,27 +2653,86 @@
     }
 
     /* ============================================================
-       STANDALONE PLAYER MODE (?room=<ROOM_ID>)
+       STANDALONE MOBILE PLAYER MODE (?room=<ROOM_ID>) — PeerJS
        ============================================================ */
+    function setPlayerStatus(text, show) {
+      const el = document.getElementById('player-status');
+      if (!el) return;
+      el.textContent = text || '';
+      el.classList.toggle('hidden', !show);
+    }
+
     function initPlayerMode(roomId) {
       playerState.roomId = roomId;
       showScreen('player');
+      setPlayerStatus('Connecting...', true);
       renderPlayerStages();
 
+      // Same-browser fallback
       if (typeof BroadcastChannel !== 'undefined') {
         roomChannel = new BroadcastChannel(`mchadi-room-${roomId}`);
         roomChannel.onmessage = function (ev) {
-          const msg = ev.data;
-          if (!msg || msg.type !== 'HOST_SYNC') return;
-          playerState.teams = Array.isArray(msg.teams) ? msg.teams : [];
-          const q = Array.isArray(msg.buzzQueue) ? msg.buzzQueue : [];
-          if (playerState.selectedTeamId) {
-            playerState.locked = q.includes(playerState.selectedTeamId);
-          }
-          renderPlayerStages();
+          applyPlayerSync(ev.data);
         };
         roomChannel.postMessage({ type: 'PLAYER_HELLO' });
       }
+
+      // Cross-device PeerJS connection
+      if (typeof Peer !== 'undefined') {
+        peerInstance = new Peer();
+        peerInstance.on('open', function () {
+          connectPlayerToHost(roomId);
+        });
+        peerInstance.on('error', function () {
+          setPlayerStatus('Reconnecting...', true);
+          setTimeout(function () { connectPlayerToHost(roomId); }, 1800);
+        });
+      } else {
+        setPlayerStatus('Connection library unavailable', true);
+      }
+    }
+
+    function connectPlayerToHost(roomId) {
+      if (!peerInstance || peerInstance.destroyed) return;
+      if (playerConn && playerConn.open) return;
+
+      const conn = peerInstance.connect(peerIdForRoom(roomId), { reliable: true });
+      playerConn = conn;
+
+      conn.on('open', function () {
+        conn.send({ type: 'REQUEST_TEAMS' });
+        if (retryTimer) clearInterval(retryTimer);
+        retryTimer = setInterval(function () {
+          if (playerState.teams.length > 0) {
+            clearInterval(retryTimer);
+            retryTimer = null;
+          } else if (playerConn && playerConn.open) {
+            playerConn.send({ type: 'REQUEST_TEAMS' });
+          }
+        }, 1500);
+      });
+
+      conn.on('data', function (data) {
+        applyPlayerSync(data);
+      });
+
+      conn.on('close', function () {
+        if (!playerState.selectedTeamId) setPlayerStatus('Reconnecting...', true);
+        setTimeout(function () { connectPlayerToHost(roomId); }, 1800);
+      });
+    }
+
+    function applyPlayerSync(msg) {
+      if (!msg || msg.type !== 'HOST_SYNC') return;
+      playerState.teams = Array.isArray(msg.teams) ? msg.teams : [];
+      const q = Array.isArray(msg.buzzQueue) ? msg.buzzQueue : [];
+      if (playerState.selectedTeamId) {
+        playerState.locked = q.includes(playerState.selectedTeamId);
+      }
+      if (playerState.teams.length > 0) {
+        setPlayerStatus('', false);
+      }
+      renderPlayerStages();
     }
 
     function renderPlayerStages() {
@@ -2676,7 +2743,12 @@
       if (!selectStage || !buzzerStage) return;
 
       if (!playerState.selectedTeamId) {
-        selectStage.classList.remove('hidden');
+        if (playerState.teams.length > 0) {
+          selectStage.classList.remove('hidden');
+          setPlayerStatus('', false);
+        } else {
+          selectStage.classList.add('hidden');
+        }
         buzzerStage.classList.add('hidden');
         selectStage.innerHTML = '';
         playerState.teams.forEach(function (team) {
@@ -2693,6 +2765,7 @@
         });
       } else {
         selectStage.classList.add('hidden');
+        setPlayerStatus('', false);
         buzzerStage.classList.remove('hidden');
         const chosen = playerState.teams.find(function (t) { return t.id === playerState.selectedTeamId; });
         if (badge) badge.textContent = chosen ? chosen.name : '';
@@ -2708,11 +2781,13 @@
       playMobileBuzzTone();
       playerState.locked = true;
       renderPlayerStages();
+
+      const msg = { type: 'PLAYER_BUZZ', teamId: playerState.selectedTeamId };
+      if (playerConn && playerConn.open) {
+        try { playerConn.send(msg); } catch (e) {}
+      }
       if (roomChannel) {
-        roomChannel.postMessage({
-          type: 'PLAYER_BUZZ',
-          teamId: playerState.selectedTeamId
-        });
+        roomChannel.postMessage(msg);
       }
     }
 
@@ -2729,33 +2804,28 @@
     });
 
     window.addEventListener('resize', function () {
-      if (appState.screen === 'board') {
-        requestAnimationFrame(fitBoardToViewport);
-      }
+      if (appState.screen === 'board') requestAnimationFrame(fitBoardToViewport);
     });
 
-    async function boot() {
+    function boot() {
       const params = new URLSearchParams(window.location.search);
       const roomParam = params.get('room');
 
       if (roomParam && roomParam.trim() !== '') {
         initPlayerMode(roomParam.trim());
       } else {
-        await restoreState();
+        restoreState();
         if (appState.screen === 'board' && appState.categories.length > 0 && appState.teams.length > 0) {
+          if (!appState.roomId) appState.roomId = createRoomCode();
           showScreen('board');
           renderBoard();
-          initHostChannel(appState.roomId || createRoomCode());
+          initHostNetworking(appState.roomId);
           checkGameCompletion();
         } else {
           appState.screen = 'setup';
           showScreen('setup');
           renderSetup();
         }
-      }
-
-      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
-        window.notebookAppApi.notifyAppReady();
       }
     }
 
