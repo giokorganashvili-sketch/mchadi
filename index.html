@@ -283,6 +283,27 @@
       border-color: var(--error);
     }
 
+    .btn-icon-upload {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      padding: 0;
+      border-radius: var(--rounded-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      line-height: 1;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--outline);
+    }
+
+    .btn-icon-upload:hover {
+      box-shadow: var(--shadow-yellow-soft);
+      transform: scale(1.05);
+    }
+
     .field-group {
       display: flex;
       flex-direction: column;
@@ -352,11 +373,38 @@
       padding-top: var(--space-xs);
     }
 
+    .setup-sub-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
     .setup-sub-row {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 92px 38px;
+      grid-template-columns: minmax(0, 1fr) 84px 38px 38px;
       gap: var(--space-sm);
       align-items: end;
+    }
+
+    .setup-photo-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--on-surface-variant);
+      padding-left: 8px;
+    }
+
+    .setup-photo-clear {
+      border: none;
+      background: transparent;
+      color: var(--error);
+      font-size: 0.95rem;
+      font-weight: 900;
+      padding: 0 4px;
+      line-height: 1;
+      cursor: pointer;
     }
 
     .setup-cat-actions {
@@ -498,7 +546,6 @@
       box-shadow: var(--shadow-yellow-soft);
     }
 
-    /* Minimalist Streak Indicator (Won last +10, eligible for +15) */
     .team-card.streak-active {
       box-shadow: 0 0 0 2.5px var(--primary), var(--shadow-navy);
     }
@@ -720,9 +767,10 @@
     }
 
     /* ============================================================
-       MAIN GAME BOARD AREA
+       MAIN GAME BOARD AREA & 900x700 PHOTO STAGE
        ============================================================ */
     .board-main {
+      position: relative;
       flex: 1 1 auto;
       min-height: 0;
       width: 100%;
@@ -734,6 +782,65 @@
       align-content: center;
       gap: var(--cat-gap);
       overflow: hidden;
+    }
+
+    .photo-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      padding: var(--space-sm) var(--space-lg) var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .photo-frame {
+      position: relative;
+      width: min(900px, calc(100vw - 48px), calc((100vh - 200px) * (900 / 700)));
+      aspect-ratio: 900 / 700;
+      max-height: calc(100vh - 190px);
+      background-color: var(--surface-container-low);
+      border: 3px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-navy-deep);
+      overflow: hidden;
+      animation: modalPop var(--dur-short) var(--ease-bounce);
+    }
+
+    .photo-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-close-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: var(--rounded-full);
+      border: 2.5px solid var(--outline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 1.35rem;
+      font-weight: 900;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-navy);
+      z-index: 10;
+    }
+
+    .photo-close-btn:hover {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-yellow-soft);
+      transform: scale(1.06);
     }
 
     .category-card {
@@ -1230,7 +1337,7 @@
 
     @media (max-width: 640px) {
       .setup-view { padding: var(--space-md); }
-      .setup-sub-row { grid-template-columns: minmax(0, 1fr) 78px 38px; }
+      .setup-sub-row { grid-template-columns: minmax(0, 1fr) 72px 38px 38px; }
       .board-header { padding: max(48px, 6vh) var(--space-sm) var(--space-xs); flex-wrap: wrap; justify-content: center; }
       .board-main { padding: var(--space-xs) var(--space-sm) var(--space-sm); }
     }
@@ -1296,6 +1403,14 @@
     </header>
 
     <main id="board-main" class="board-main"></main>
+
+    <!-- 900x700 Photo Question Stage (Below Header) -->
+    <div id="photo-stage" class="photo-stage hidden">
+      <div class="photo-frame">
+        <img id="photo-stage-img" src="" alt="">
+        <button type="button" class="photo-close-btn" aria-label="Close photo" onclick="closePhotoStage(true)">&times;</button>
+      </div>
+    </div>
   </div>
 
   <!-- ================= MOBILE PLAYER VIEW (?room=...) ================= -->
@@ -1440,7 +1555,7 @@
     /* ============================================================
        APPLICATION STATE & PERSISTENCE
        ============================================================ */
-    const STORAGE_KEY = 'mchadi_trivia_state_v3';
+    const STORAGE_KEY = 'mchadi_trivia_state_v4';
 
     const PEER_CONFIG = {
       debug: 0,
@@ -1464,7 +1579,8 @@
       history: [],
       buzzQueue: [],
       streakTeamId: '',
-      leaderboardOpen: false
+      leaderboardOpen: false,
+      activePhoto: null // { catId, subId, tokenId, dataUrl }
     };
 
     let playerState = {
@@ -1518,10 +1634,11 @@
           history: appState.history,
           buzzQueue: appState.buzzQueue,
           streakTeamId: appState.streakTeamId,
-          leaderboardOpen: appState.leaderboardOpen
+          leaderboardOpen: appState.leaderboardOpen,
+          activePhoto: appState.activePhoto
         }));
       } catch (err) {
-        /* Ignore storage errors */
+        /* Ignore storage quota errors with large photos */
       }
     }
 
@@ -1541,6 +1658,7 @@
           appState.buzzQueue = Array.isArray(saved.buzzQueue) ? saved.buzzQueue : [];
           appState.streakTeamId = saved.streakTeamId || '';
           appState.leaderboardOpen = Boolean(saved.leaderboardOpen);
+          appState.activePhoto = saved.activePhoto || null;
         }
       } catch (err) {
         /* Ignore restore errors */
@@ -1548,7 +1666,7 @@
     }
 
     /* ============================================================
-       SAME-BROWSER DUAL-TAB SYNC (State + Animations)
+       SAME-BROWSER DUAL-TAB SYNC (State + Animations + Photos)
        ============================================================ */
     function initTabSync() {
       if (typeof BroadcastChannel === 'undefined') return;
@@ -1556,7 +1674,7 @@
         tabSyncChannel.close();
         tabSyncChannel = null;
       }
-      tabSyncChannel = new BroadcastChannel('mchadi-host-sync-v3');
+      tabSyncChannel = new BroadcastChannel('mchadi-host-sync-v4');
       tabSyncChannel.onmessage = function (ev) {
         const msg = ev.data;
         if (!msg || typeof msg !== 'object') return;
@@ -1703,8 +1821,24 @@
     }
 
     /* ============================================================
-       SETUP SCREEN LOGIC
+       SETUP SCREEN LOGIC & PHOTO UPLOAD
        ============================================================ */
+    function readFilesAsDataUrls(files) {
+      const list = Array.from(files || []);
+      return Promise.all(list.map(function (file) {
+        return new Promise(function (resolve) {
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            resolve(typeof ev.target.result === 'string' ? ev.target.result : '');
+          };
+          reader.onerror = function () { resolve(''); };
+          reader.readAsDataURL(file);
+        });
+      })).then(function (urls) {
+        return urls.filter(Boolean);
+      });
+    }
+
     function renderSetup() {
       const catList = document.getElementById('setup-categories-list');
       const teamList = document.getElementById('setup-teams-list');
@@ -1754,6 +1888,11 @@
         subsWrap.className = 'setup-subs-list';
 
         cat.subcategories.forEach(function (sub) {
+          if (!Array.isArray(sub.photos)) sub.photos = [];
+
+          const block = document.createElement('div');
+          block.className = 'setup-sub-block';
+
           const row = document.createElement('div');
           row.className = 'setup-sub-row';
 
@@ -1795,6 +1934,29 @@
           cntField.appendChild(cntLbl);
           cntField.appendChild(cntInput);
 
+          const fileInput = document.createElement('input');
+          fileInput.type = 'file';
+          fileInput.accept = 'image/webp,image/png,image/jpeg,image/*';
+          fileInput.multiple = true;
+          fileInput.className = 'hidden';
+          fileInput.onchange = function (e) {
+            readFilesAsDataUrls(e.target.files).then(function (urls) {
+              if (urls.length === 0) return;
+              sub.photos = sub.photos.concat(urls).slice(0, 40);
+              sub.count = String(sub.photos.length);
+              renderSetup();
+              persistState();
+            });
+          };
+
+          const uploadBtn = document.createElement('button');
+          uploadBtn.type = 'button';
+          uploadBtn.className = 'btn-icon-upload';
+          uploadBtn.setAttribute('aria-label', 'Add photos');
+          uploadBtn.setAttribute('title', 'Upload photos (WEBP/PNG/JPG)');
+          uploadBtn.textContent = '+';
+          uploadBtn.onclick = function () { fileInput.click(); };
+
           const delSubBtn = document.createElement('button');
           delSubBtn.type = 'button';
           delSubBtn.className = 'btn-icon-del';
@@ -1808,8 +1970,30 @@
 
           row.appendChild(subField);
           row.appendChild(cntField);
+          row.appendChild(uploadBtn);
           row.appendChild(delSubBtn);
-          subsWrap.appendChild(row);
+          row.appendChild(fileInput);
+          block.appendChild(row);
+
+          if (sub.photos.length > 0) {
+            const meta = document.createElement('div');
+            meta.className = 'setup-photo-meta';
+            meta.textContent = `${sub.photos.length} ${sub.photos.length === 1 ? 'photo' : 'photos'}`;
+            const clearBtn = document.createElement('button');
+            clearBtn.type = 'button';
+            clearBtn.className = 'setup-photo-clear';
+            clearBtn.setAttribute('aria-label', 'Clear photos');
+            clearBtn.innerHTML = '&times;';
+            clearBtn.onclick = function () {
+              sub.photos = [];
+              renderSetup();
+              persistState();
+            };
+            meta.appendChild(clearBtn);
+            block.appendChild(meta);
+          }
+
+          subsWrap.appendChild(block);
         });
 
         card.appendChild(subsWrap);
@@ -1821,7 +2005,7 @@
         addSubBtn.className = 'btn-pill btn-ghost';
         addSubBtn.textContent = '+ Subcategory';
         addSubBtn.onclick = function () {
-          cat.subcategories.push({ id: uid('sub'), name: '', count: '' });
+          cat.subcategories.push({ id: uid('sub'), name: '', count: '', photos: [] });
           renderSetup();
           persistState();
         };
@@ -1860,7 +2044,7 @@
       appState.setupCategories.push({
         id: uid('cat'),
         name: '',
-        subcategories: [{ id: uid('sub'), name: '', count: '' }]
+        subcategories: [{ id: uid('sub'), name: '', count: '', photos: [] }]
       });
       renderSetup();
       persistState();
@@ -1906,13 +2090,20 @@
         const subs = [];
         for (const sub of cat.subcategories) {
           const sName = String(sub.name || '').trim();
-          const cnt = parseInt(sub.count, 10);
+          const photos = Array.isArray(sub.photos) ? sub.photos : [];
+          let cnt = parseInt(sub.count, 10);
+          if ((!cnt || cnt <= 0) && photos.length > 0) cnt = photos.length;
           if (sName && cnt > 0) {
+            const finalCount = Math.min(cnt, 40);
             subs.push({
               id: sub.id || uid('sub'),
               name: sName,
-              tokens: Array.from({ length: Math.min(cnt, 40) }, function (_, idx) {
-                return { id: `${sub.id}_q${idx}`, used: false };
+              tokens: Array.from({ length: finalCount }, function (_, idx) {
+                return {
+                  id: `${sub.id}_q${idx}`,
+                  used: false,
+                  photo: photos[idx] || ''
+                };
               })
             });
           }
@@ -1945,6 +2136,7 @@
       appState.buzzQueue = [];
       appState.streakTeamId = '';
       appState.leaderboardOpen = false;
+      appState.activePhoto = null;
       appState.roomId = createRoomCode();
       appState.screen = 'board';
 
@@ -1957,7 +2149,7 @@
     }
 
     /* ============================================================
-       HOST GAME BOARD RENDERING & SCALING
+       HOST GAME BOARD RENDERING, PHOTO STAGE & SCALING
        ============================================================ */
     function showScreen(name) {
       const setupEl = document.getElementById('setup-view');
@@ -1971,8 +2163,39 @@
     function renderBoard() {
       renderTeamsBar();
       renderCategoriesGrid();
+      renderPhotoStage();
       updateUndoButton();
+      if (!appState.activePhoto) {
+        requestAnimationFrame(fitBoardToViewport);
+      }
+    }
+
+    function renderPhotoStage() {
+      const main = document.getElementById('board-main');
+      const stage = document.getElementById('photo-stage');
+      const img = document.getElementById('photo-stage-img');
+      if (!main || !stage || !img) return;
+
+      if (appState.activePhoto && appState.activePhoto.dataUrl) {
+        img.src = appState.activePhoto.dataUrl;
+        main.classList.add('hidden');
+        stage.classList.remove('hidden');
+      } else {
+        img.src = '';
+        stage.classList.add('hidden');
+        main.classList.remove('hidden');
+      }
+    }
+
+    function closePhotoStage(shouldSync) {
+      if (!appState.activePhoto) return;
+      appState.activePhoto = null;
+      renderPhotoStage();
       requestAnimationFrame(fitBoardToViewport);
+      if (shouldSync !== false) {
+        persistState();
+        pushTabSync();
+      }
     }
 
     function renderTeamsBar() {
@@ -2105,7 +2328,7 @@
       const boardView = document.getElementById('board-view');
       const main = document.getElementById('board-main');
       const header = document.getElementById('board-header');
-      if (!boardView || boardView.classList.contains('hidden') || !main || !header) return;
+      if (!boardView || boardView.classList.contains('hidden') || !main || main.classList.contains('hidden') || !header) return;
 
       const root = document.documentElement;
       const teamCount = appState.teams.length;
@@ -2187,24 +2410,26 @@
 
       team.score += delta;
 
-      // For +10 and +15: update streak indicator and auto-unbuzz
       if (delta === 10) {
         appState.streakTeamId = teamId;
         appState.buzzQueue = [];
+        appState.activePhoto = null;
         broadcastHostSync();
       } else if (delta === 15) {
         appState.streakTeamId = '';
         appState.buzzQueue = [];
+        appState.activePhoto = null;
         broadcastHostSync();
       }
 
-      // Open Leaderboard only after scoring the final round (+10 or +15)
       if ((delta === 10 || delta === 15) && allTokensUsed()) {
         appState.leaderboardOpen = true;
       }
 
       renderTeamsBar();
+      renderPhotoStage();
       updateUndoButton();
+      if (!appState.activePhoto) requestAnimationFrame(fitBoardToViewport);
       if (appState.leaderboardOpen) openLeaderboardModal(false);
       persistState();
       pushTabSync({ type: 'SCORE_EFFECT', teamId: teamId, delta: delta });
@@ -2273,8 +2498,17 @@
         prevUsed: prevUsed
       });
 
-      // Do NOT open leaderboard here; wait until the final score is awarded
+      if (!prevUsed && tok.photo) {
+        appState.activePhoto = {
+          catId: catId,
+          subId: subId,
+          tokenId: tokenId,
+          dataUrl: tok.photo
+        };
+      }
+
       renderCategoriesGrid();
+      renderPhotoStage();
       updateUndoButton();
       persistState();
       pushTabSync();
@@ -2297,9 +2531,12 @@
         const sub = cat && cat.subcategories.find(function (s) { return s.id === last.subId; });
         const tok = sub && sub.tokens.find(function (t) { return t.id === last.tokenId; });
         if (tok) tok.used = last.prevUsed;
+        appState.activePhoto = null;
         appState.leaderboardOpen = false;
         closeLeaderboardModal(false);
         renderCategoriesGrid();
+        renderPhotoStage();
+        requestAnimationFrame(fitBoardToViewport);
       }
       updateUndoButton();
       persistState();
@@ -2448,7 +2685,8 @@
         history: [],
         buzzQueue: [],
         streakTeamId: '',
-        leaderboardOpen: false
+        leaderboardOpen: false,
+        activePhoto: null
       };
 
       showScreen('setup');
@@ -2589,7 +2827,6 @@
       setPlayerStatus('Connecting...', true);
       renderPlayerStages();
 
-      // Same-browser fallback
       if (typeof BroadcastChannel !== 'undefined') {
         roomChannel = new BroadcastChannel(`mchadi-room-${roomId}`);
         roomChannel.onmessage = function (ev) {
@@ -2722,11 +2959,15 @@
           event.preventDefault();
           handleUndo();
         }
+      } else if (event.key === 'Escape' && appState.activePhoto) {
+        closePhotoStage(true);
       }
     });
 
     window.addEventListener('resize', function () {
-      if (appState.screen === 'board') requestAnimationFrame(fitBoardToViewport);
+      if (appState.screen === 'board' && !appState.activePhoto) {
+        requestAnimationFrame(fitBoardToViewport);
+      }
     });
 
     function boot() {
