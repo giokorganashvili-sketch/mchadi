@@ -40,13 +40,6 @@
       --warning: #FFC700;
       --focus: #002060;
 
-      /* Data & Rank Accents */
-      --data-1: #FFC700;
-      --data-2: #002060;
-      --data-3: #FFFFFF;
-      --data-4: #4A90D9;
-      --data-context: #B8DEF8;
-
       /* Fonts */
       --font-headline: 'DM Sans', 'Noto Sans Georgian', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
       --font-body: 'DM Sans', 'Noto Sans Georgian', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -65,8 +58,6 @@
       --space-md: 1rem;
       --space-lg: 1.5rem;
       --space-xl: 2.5rem;
-      --space-2xl: 4rem;
-      --space-3xl: 6rem;
 
       /* Radii */
       --rounded: 0.875rem;
@@ -81,11 +72,9 @@
 
       /* Motion */
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
       --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
       --dur-micro: 120ms;
       --dur-short: 220ms;
-      --dur-long: 420ms;
 
       /* Dynamic Board Scaling Defaults */
       --cat-width: 310px;
@@ -98,7 +87,7 @@
       --token-gap: 10px;
       --cat-font: 1.05rem;
       --sub-font: 0.9375rem;
-      --team-min-w: 152px;
+      --team-min-w: 166px;
       --team-pad-y: 10px;
       --team-pad-x: 14px;
       --team-score-size: 1.85rem;
@@ -168,7 +157,6 @@
       font-family: var(--font-headline);
       font-weight: 900;
       font-size: clamp(1rem, 0.85rem + 0.65vw, 1.32rem);
-      letter-spacing: 0;
       line-height: 1.15;
       white-space: nowrap;
       box-shadow: var(--shadow-navy);
@@ -177,7 +165,7 @@
     }
 
     /* ============================================================
-       SETUP SCREEN (Minimalist Blank Template)
+       SETUP SCREEN
        ============================================================ */
     .setup-view {
       min-height: 100vh;
@@ -323,14 +311,6 @@
       color: var(--on-surface);
       font-size: 0.9375rem;
       font-weight: 700;
-      transition: background-color var(--dur-micro) var(--ease-out),
-                  box-shadow var(--dur-micro) var(--ease-out);
-    }
-
-    .setup-input::placeholder {
-      color: var(--on-surface-variant);
-      opacity: 0.65;
-      font-weight: 600;
     }
 
     .setup-input:focus {
@@ -402,11 +382,6 @@
       justify-content: center;
       background-color: var(--primary);
       color: var(--on-primary);
-    }
-
-    .team-add-btn:hover {
-      box-shadow: var(--shadow-yellow-soft);
-      transform: scale(1.04);
     }
 
     .setup-teams-list {
@@ -523,6 +498,24 @@
       box-shadow: var(--shadow-yellow-soft);
     }
 
+    /* Minimalist Streak Indicator (Won last +10, eligible for +15) */
+    .team-card.streak-active {
+      box-shadow: 0 0 0 2.5px var(--primary), var(--shadow-navy);
+    }
+
+    .streak-dot {
+      position: absolute;
+      top: 7px;
+      left: 8px;
+      width: 9px;
+      height: 9px;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary);
+      border: 1.5px solid var(--outline);
+      pointer-events: none;
+      animation: badgePop 220ms var(--ease-bounce);
+    }
+
     .team-card.buzz-first {
       border-color: var(--primary);
       box-shadow: var(--shadow-yellow-glow);
@@ -577,6 +570,7 @@
       text-overflow: ellipsis;
       white-space: nowrap;
       line-height: 1.2;
+      padding: 0 10px;
     }
 
     .team-score {
@@ -598,14 +592,14 @@
     }
 
     .score-btn {
-      min-width: 44px;
-      height: 30px;
-      padding: 0 0.65rem;
+      min-width: 38px;
+      height: 29px;
+      padding: 0 0.52rem;
       border-radius: var(--rounded-full);
       border: 2px solid var(--outline);
       background-color: var(--surface-container);
       color: var(--on-surface);
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       font-weight: 900;
       line-height: 1;
       display: inline-flex;
@@ -627,6 +621,19 @@
     .score-btn-15 {
       background-color: var(--primary);
       color: var(--on-primary);
+    }
+
+    .score-btn-minus {
+      background-color: var(--surface-container-high);
+      color: var(--error);
+      border-color: var(--outline);
+    }
+
+    .score-btn-minus:hover {
+      background-color: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+      box-shadow: none;
     }
 
     .header-controls {
@@ -675,7 +682,7 @@
       color: var(--on-primary);
     }
 
-    /* Floating +10 / +15 Badges & Mchadi Confetti Burst */
+    /* Floating Score Badges & Mchadi Confetti Burst */
     .floating-score {
       position: absolute;
       left: 50%;
@@ -696,6 +703,11 @@
       animation: floatScoreUp 900ms var(--ease-out) forwards;
     }
 
+    .floating-score.is-minus {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+
     .mchadi-particle {
       position: absolute;
       left: 50%;
@@ -708,7 +720,7 @@
     }
 
     /* ============================================================
-       MAIN GAME BOARD AREA (Compact & Content-Hugging — NO Stretch)
+       MAIN GAME BOARD AREA
        ============================================================ */
     .board-main {
       flex: 1 1 auto;
@@ -797,7 +809,6 @@
       gap: var(--token-gap);
     }
 
-    /* Mchadi-Shaped Question Token */
     .mchadi-token {
       position: relative;
       width: var(--token-w);
@@ -812,10 +823,6 @@
       justify-content: center;
       flex-shrink: 0;
       box-shadow: 0 2px 0 var(--outline);
-      transition: transform var(--dur-micro) var(--ease-bounce),
-                  opacity var(--dur-micro) var(--ease-out),
-                  background-color var(--dur-micro) var(--ease-out),
-                  box-shadow var(--dur-micro) var(--ease-out);
     }
 
     .mchadi-token::before {
@@ -861,7 +868,7 @@
     }
 
     /* ============================================================
-       MODALS (QR, New Game Confirmation, Leaderboard)
+       MODALS
        ============================================================ */
     .modal-backdrop {
       position: fixed;
@@ -909,12 +916,6 @@
       justify-content: center;
     }
 
-    .qr-frame svg {
-      display: block;
-      width: 210px;
-      height: 210px;
-    }
-
     .room-code-pill {
       display: inline-flex;
       align-items: center;
@@ -946,7 +947,6 @@
       width: 100%;
     }
 
-    /* Leaderboard Modal */
     .leaderboard-list {
       width: 100%;
       display: flex;
@@ -1018,7 +1018,7 @@
     }
 
     /* ============================================================
-       MOBILE PLAYER MODE (?room=<ROOM_ID> or In-App Simulator)
+       MOBILE PLAYER MODE (?room=<ROOM_ID>)
        ============================================================ */
     .player-view {
       width: 100vw;
@@ -1157,7 +1157,6 @@
       display: block;
     }
 
-    /* Simulator Overlay for Testing Player Mode Inline */
     .sim-frame {
       background-color: var(--background);
       border: 3px solid var(--outline);
@@ -1371,271 +1370,7 @@
 
   <script>
     /* ============================================================
-       PURE-JS QR CODE GENERATOR (Zero External Dependencies)
-       ============================================================ */
-    const QRGen = (function () {
-      const EC_M_BLOCKS = [
-        null,
-        [1, 16, 10], [1, 28, 16], [1, 44, 26], [2, 32, 18], [2, 43, 24],
-        [4, 27, 16], [4, 31, 18], [2, 38, 22, 2, 39, 23],
-        [3, 36, 20, 2, 37, 21], [4, 43, 25, 1, 44, 26]
-      ];
-      const ALIGN_POS = [
-        [], [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
-        [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]
-      ];
-      const GF_EXP = new Uint8Array(512);
-      const GF_LOG = new Uint8Array(256);
-      (function initGF() {
-        let x = 1;
-        for (let i = 0; i < 255; i++) {
-          GF_EXP[i] = x;
-          GF_LOG[x] = i;
-          x <<= 1;
-          if (x & 0x100) x ^= 0x11d;
-        }
-        for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
-      })();
-
-      function gfMul(a, b) {
-        if (a === 0 || b === 0) return 0;
-        return GF_EXP[GF_LOG[a] + GF_LOG[b]];
-      }
-
-      function rsPoly(ecLen) {
-        let poly = [1];
-        for (let i = 0; i < ecLen; i++) {
-          const next = new Array(poly.length + 1).fill(0);
-          const factor = GF_EXP[i];
-          for (let j = 0; j < poly.length; j++) {
-            next[j] ^= poly[j];
-            next[j + 1] ^= gfMul(poly[j], factor);
-          }
-          poly = next;
-        }
-        return poly;
-      }
-
-      function rsEncode(data, ecLen) {
-        const gen = rsPoly(ecLen);
-        const res = new Uint8Array(data.length + ecLen);
-        res.set(data);
-        for (let i = 0; i < data.length; i++) {
-          const coef = res[i];
-          if (coef !== 0) {
-            for (let j = 0; j < gen.length; j++) {
-              res[i + j] ^= gfMul(gen[j], coef);
-            }
-          }
-        }
-        return res.slice(data.length);
-      }
-
-      function encodeBytes(text) {
-        if (typeof TextEncoder !== 'undefined') {
-          return Array.from(new TextEncoder().encode(text));
-        }
-        const out = [];
-        for (let i = 0; i < text.length; i++) {
-          out.push(text.charCodeAt(i) & 0xff);
-        }
-        return out;
-      }
-
-      function buildMatrix(text) {
-        const bytes = encodeBytes(text);
-        let ver = 1;
-        while (ver <= 10) {
-          const spec = EC_M_BLOCKS[ver];
-          let cap = 0;
-          for (let i = 0; i < spec.length; i += 3) cap += spec[i] * spec[i + 2];
-          const headerBytes = ver < 10 ? 2 : 3;
-          if (bytes.length + headerBytes <= cap) break;
-          ver++;
-        }
-        if (ver > 10) ver = 10;
-
-        const spec = EC_M_BLOCKS[ver];
-        const blocksSpec = [];
-        for (let i = 0; i < spec.length; i += 3) {
-          for (let c = 0; c < spec[i]; c++) {
-            blocksSpec.push({ total: spec[i + 1], data: spec[i + 2] });
-          }
-        }
-        const totalData = blocksSpec.reduce((s, b) => s + b.data, 0);
-
-        const bits = [];
-        const pushBits = (val, len) => {
-          for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
-        };
-        pushBits(0b0100, 4);
-        pushBits(Math.min(bytes.length, totalData - 2), ver < 10 ? 8 : 16);
-        for (let i = 0; i < bytes.length && bits.length < totalData * 8; i++) {
-          pushBits(bytes[i], 8);
-        }
-        for (let i = 0; i < 4 && bits.length < totalData * 8; i++) bits.push(0);
-        while (bits.length % 8 !== 0) bits.push(0);
-        const pad = [0xec, 0x11];
-        let pIdx = 0;
-        while (bits.length < totalData * 8) {
-          pushBits(pad[pIdx % 2], 8);
-          pIdx++;
-        }
-
-        const dataBytes = new Uint8Array(totalData);
-        for (let i = 0; i < totalData; i++) {
-          let b = 0;
-          for (let j = 0; j < 8; j++) b = (b << 1) | bits[i * 8 + j];
-          dataBytes[i] = b;
-        }
-
-        const dataBlocks = [];
-        const ecBlocks = [];
-        let offset = 0;
-        for (const bs of blocksSpec) {
-          const slice = dataBytes.slice(offset, offset + bs.data);
-          offset += bs.data;
-          dataBlocks.push(slice);
-          ecBlocks.push(rsEncode(slice, bs.total - bs.data));
-        }
-
-        const interleaved = [];
-        const maxData = Math.max(...dataBlocks.map((b) => b.length));
-        for (let i = 0; i < maxData; i++) {
-          for (const b of dataBlocks) if (i < b.length) interleaved.push(b[i]);
-        }
-        const maxEc = Math.max(...ecBlocks.map((b) => b.length));
-        for (let i = 0; i < maxEc; i++) {
-          for (const b of ecBlocks) if (i < b.length) interleaved.push(b[i]);
-        }
-
-        const size = ver * 4 + 17;
-        const grid = Array.from({ length: size }, () => new Int8Array(size).fill(-1));
-        const fixed = Array.from({ length: size }, () => new Uint8Array(size));
-
-        function setMod(r, c, val, isFixed) {
-          if (r < 0 || c < 0 || r >= size || c >= size) return;
-          grid[r][c] = val ? 1 : 0;
-          if (isFixed) fixed[r][c] = 1;
-        }
-
-        function drawFinder(r, c) {
-          for (let dr = -1; dr <= 7; dr++) {
-            for (let dc = -1; dc <= 7; dc++) {
-              const rr = r + dr;
-              const cc = c + dc;
-              if (rr < 0 || cc < 0 || rr >= size || cc >= size) continue;
-              const inSquare = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
-              const onBorder = dr === 0 || dr === 6 || dc === 0 || dc === 6;
-              const inCenter = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
-              setMod(rr, cc, inSquare && (onBorder || inCenter), true);
-            }
-          }
-        }
-
-        drawFinder(0, 0);
-        drawFinder(0, size - 7);
-        drawFinder(size - 7, 0);
-
-        for (let i = 8; i < size - 8; i++) {
-          setMod(6, i, i % 2 === 0, true);
-          setMod(i, 6, i % 2 === 0, true);
-        }
-        setMod(size - 8, 8, 1, true);
-
-        const aligns = ALIGN_POS[ver];
-        for (const r of aligns) {
-          for (const c of aligns) {
-            if (fixed[r][c]) continue;
-            for (let dr = -2; dr <= 2; dr++) {
-              for (let dc = -2; dc <= 2; dc++) {
-                const dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
-                setMod(r + dr, c + dc, dark, true);
-              }
-            }
-          }
-        }
-
-        for (let i = 0; i < 9; i++) {
-          if (!fixed[8][i]) fixed[8][i] = 1;
-          if (!fixed[i][8]) fixed[i][8] = 1;
-          if (i < 8 && !fixed[8][size - 1 - i]) fixed[8][size - 1 - i] = 1;
-          if (i < 7 && !fixed[size - 1 - i][8]) fixed[size - 1 - i][8] = 1;
-        }
-        if (ver >= 7) {
-          for (let i = 0; i < 6; i++) {
-            for (let j = 0; j < 3; j++) {
-              fixed[i][size - 11 + j] = 1;
-              fixed[size - 11 + j][i] = 1;
-            }
-          }
-        }
-
-        const bitStream = [];
-        for (const b of interleaved) {
-          for (let i = 7; i >= 0; i--) bitStream.push((b >> i) & 1);
-        }
-
-        let bPtr = 0;
-        let up = true;
-        for (let col = size - 1; col > 0; col -= 2) {
-          if (col === 6) col--;
-          for (let step = 0; step < size; step++) {
-            const r = up ? size - 1 - step : step;
-            for (let d = 0; d < 2; d++) {
-              const c = col - d;
-              if (!fixed[r][c]) {
-                const bit = bPtr < bitStream.length ? bitStream[bPtr++] : 0;
-                const mask = (r + c) % 2 === 0 ? 1 : 0;
-                grid[r][c] = bit ^ mask;
-              }
-            }
-          }
-          up = !up;
-        }
-
-        const fmt = 0b101010000010010;
-        const fmtBits = [];
-        for (let i = 14; i >= 0; i--) fmtBits.push((fmt >> i) & 1);
-        const coordsA = [
-          [8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8],
-          [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]
-        ];
-        const coordsB = [
-          [size - 1, 8], [size - 2, 8], [size - 3, 8], [size - 4, 8],
-          [size - 5, 8], [size - 6, 8], [size - 7, 8],
-          [8, size - 8], [8, size - 7], [8, size - 6], [8, size - 5],
-          [8, size - 4], [8, size - 3], [8, size - 2], [8, size - 1]
-        ];
-        for (let i = 0; i < 15; i++) {
-          grid[coordsA[i][0]][coordsA[i][1]] = fmtBits[i];
-          grid[coordsB[i][0]][coordsB[i][1]] = fmtBits[i];
-        }
-
-        return grid;
-      }
-
-      function toSvgString(text) {
-        const m = buildMatrix(text);
-        const n = m.length;
-        const pad = 2;
-        const vb = n + pad * 2;
-        let rects = '';
-        for (let r = 0; r < n; r++) {
-          for (let c = 0; c < n; c++) {
-            if (m[r][c] === 1) {
-              rects += `<rect x="${c + pad}" y="${r + pad}" width="1" height="1" />`;
-            }
-          }
-        }
-        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vb} ${vb}" shape-rendering="crispEdges" aria-hidden="true"><rect width="${vb}" height="${vb}" fill="#FFFFFF"/><g fill="#002060">${rects}</g></svg>`;
-      }
-
-      return { toSvgString };
-    })();
-
-    /* ============================================================
-       WEB AUDIO SYNTHESIZER (Zero External Audio Files)
+       WEB AUDIO SYNTHESIZER
        ============================================================ */
     let audioCtx = null;
 
@@ -1703,9 +1438,21 @@
     }
 
     /* ============================================================
-       APPLICATION STATE & PERSISTENCE (localStorage)
+       APPLICATION STATE & PERSISTENCE
        ============================================================ */
-    const STORAGE_KEY = 'mchadi_trivia_state_v2';
+    const STORAGE_KEY = 'mchadi_trivia_state_v3';
+
+    const PEER_CONFIG = {
+      debug: 0,
+      config: {
+        iceServers: [
+          { urls: 'stun:stun.l.google.com:19302' },
+          { urls: 'stun:stun1.l.google.com:19302' },
+          { urls: 'stun:stun2.l.google.com:19302' },
+          { urls: 'stun:global.stun.twilio.com:3478' }
+        ]
+      }
+    };
 
     let appState = {
       screen: 'setup',
@@ -1715,7 +1462,9 @@
       categories: [],
       teams: [],
       history: [],
-      buzzQueue: []
+      buzzQueue: [],
+      streakTeamId: '',
+      leaderboardOpen: false
     };
 
     let playerState = {
@@ -1734,7 +1483,9 @@
     let hostConnections = [];
     let playerConn = null;
     let roomChannel = null;
+    let tabSyncChannel = null;
     let retryTimer = null;
+    let reconnectTimer = null;
     let idCounter = 1;
 
     function uid(prefix) {
@@ -1765,7 +1516,9 @@
           categories: appState.categories,
           teams: appState.teams,
           history: appState.history,
-          buzzQueue: appState.buzzQueue
+          buzzQueue: appState.buzzQueue,
+          streakTeamId: appState.streakTeamId,
+          leaderboardOpen: appState.leaderboardOpen
         }));
       } catch (err) {
         /* Ignore storage errors */
@@ -1786,6 +1539,8 @@
           appState.teams = Array.isArray(saved.teams) ? saved.teams : [];
           appState.history = Array.isArray(saved.history) ? saved.history : [];
           appState.buzzQueue = Array.isArray(saved.buzzQueue) ? saved.buzzQueue : [];
+          appState.streakTeamId = saved.streakTeamId || '';
+          appState.leaderboardOpen = Boolean(saved.leaderboardOpen);
         }
       } catch (err) {
         /* Ignore restore errors */
@@ -1793,9 +1548,52 @@
     }
 
     /* ============================================================
-       HOST NETWORKING (PeerJS + BroadcastChannel fallback)
+       SAME-BROWSER DUAL-TAB SYNC (State + Animations)
+       ============================================================ */
+    function initTabSync() {
+      if (typeof BroadcastChannel === 'undefined') return;
+      if (tabSyncChannel) {
+        tabSyncChannel.close();
+        tabSyncChannel = null;
+      }
+      tabSyncChannel = new BroadcastChannel('mchadi-host-sync-v3');
+      tabSyncChannel.onmessage = function (ev) {
+        const msg = ev.data;
+        if (!msg || typeof msg !== 'object') return;
+
+        if (msg.type === 'FULL_STATE_SYNC' && msg.state) {
+          appState = msg.state;
+          if (appState.screen === 'board') {
+            showScreen('board');
+            renderBoard();
+            if (appState.leaderboardOpen) openLeaderboardModal(false);
+            else closeLeaderboardModal(false);
+          } else {
+            showScreen('setup');
+            renderSetup();
+            closeLeaderboardModal(false);
+          }
+        } else if (msg.type === 'SCORE_EFFECT' && msg.teamId) {
+          const freshCard = document.querySelector(`.team-card[data-team-id="${msg.teamId}"]`);
+          if (freshCard) triggerScoreEffects(freshCard, msg.delta);
+        }
+      };
+    }
+
+    function pushTabSync(effectPayload) {
+      if (!tabSyncChannel) return;
+      tabSyncChannel.postMessage({ type: 'FULL_STATE_SYNC', state: appState });
+      if (effectPayload) {
+        tabSyncChannel.postMessage(effectPayload);
+      }
+    }
+
+    /* ============================================================
+       HOST NETWORKING (PeerJS + BroadcastChannel)
        ============================================================ */
     function initHostNetworking(roomId) {
+      initTabSync();
+
       if (peerInstance) {
         try { peerInstance.destroy(); } catch (e) {}
         peerInstance = null;
@@ -1815,18 +1613,31 @@
 
       if (typeof Peer !== 'undefined' && roomId) {
         try {
-          peerInstance = new Peer(peerIdForRoom(roomId));
+          peerInstance = new Peer(peerIdForRoom(roomId), PEER_CONFIG);
           peerInstance.on('connection', function (conn) {
             hostConnections.push(conn);
-            conn.on('open', function () {
-              conn.send(buildHostSyncPayload());
-            });
+            const sendInitial = function () {
+              try { conn.send(buildHostSyncPayload()); } catch (e) {}
+            };
+            if (conn.open) {
+              sendInitial();
+            } else {
+              conn.on('open', sendInitial);
+            }
             conn.on('data', function (data) {
               handleIncomingHostMessage(data, conn);
             });
             conn.on('close', function () {
               hostConnections = hostConnections.filter(function (c) { return c !== conn; });
             });
+            conn.on('error', function () {
+              hostConnections = hostConnections.filter(function (c) { return c !== conn; });
+            });
+          });
+          peerInstance.on('disconnected', function () {
+            if (peerInstance && !peerInstance.destroyed) {
+              try { peerInstance.reconnect(); } catch (e) {}
+            }
           });
         } catch (err) {
           /* Ignore PeerJS init errors */
@@ -1848,7 +1659,7 @@
       if (msg.type === 'PLAYER_HELLO' || msg.type === 'REQUEST_TEAMS') {
         const payload = buildHostSyncPayload();
         if (sourceConn && sourceConn.open) {
-          sourceConn.send(payload);
+          try { sourceConn.send(payload); } catch (e) {}
         } else {
           broadcastHostSync();
         }
@@ -1862,10 +1673,13 @@
       if (roomChannel) {
         roomChannel.postMessage(payload);
       }
-      hostConnections.forEach(function (conn) {
-        if (conn && conn.open) {
+      hostConnections = hostConnections.filter(function (conn) {
+        if (!conn) return false;
+        if (conn.open) {
           try { conn.send(payload); } catch (e) {}
+          return true;
         }
+        return true;
       });
       syncSimWithHost();
     }
@@ -1885,6 +1699,7 @@
       renderTeamsBar();
       broadcastHostSync();
       persistState();
+      pushTabSync();
     }
 
     /* ============================================================
@@ -2128,6 +1943,8 @@
       });
       appState.history = [];
       appState.buzzQueue = [];
+      appState.streakTeamId = '';
+      appState.leaderboardOpen = false;
       appState.roomId = createRoomCode();
       appState.screen = 'board';
 
@@ -2135,6 +1952,7 @@
       renderBoard();
       initHostNetworking(appState.roomId);
       persistState();
+      pushTabSync();
       openQrModal();
     }
 
@@ -2167,6 +1985,15 @@
         const card = document.createElement('div');
         card.className = 'team-card';
         card.dataset.teamId = team.id;
+
+        if (appState.streakTeamId === team.id) {
+          card.classList.add('streak-active');
+          const dot = document.createElement('span');
+          dot.className = 'streak-dot';
+          dot.setAttribute('title', 'Previous +10');
+          card.appendChild(dot);
+        }
+
         if (rankIdx === 0) card.classList.add('buzz-first');
 
         if (rankIdx !== -1) {
@@ -2187,6 +2014,12 @@
         const actions = document.createElement('div');
         actions.className = 'team-actions';
 
+        const btnMinus = document.createElement('button');
+        btnMinus.type = 'button';
+        btnMinus.className = 'score-btn score-btn-minus';
+        btnMinus.textContent = '-5';
+        btnMinus.onclick = function () { addTeamPoints(team.id, -5, card); };
+
         const btn10 = document.createElement('button');
         btn10.type = 'button';
         btn10.className = 'score-btn';
@@ -2199,6 +2032,7 @@
         btn15.textContent = '+15';
         btn15.onclick = function () { addTeamPoints(team.id, 15, card); };
 
+        actions.appendChild(btnMinus);
         actions.appendChild(btn10);
         actions.appendChild(btn15);
 
@@ -2277,19 +2111,19 @@
       const teamCount = appState.teams.length;
 
       if (teamCount >= 7) {
-        root.style.setProperty('--team-min-w', '116px');
+        root.style.setProperty('--team-min-w', '132px');
         root.style.setProperty('--team-pad-y', '7px');
         root.style.setProperty('--team-pad-x', '10px');
         root.style.setProperty('--team-score-size', '1.45rem');
         root.style.setProperty('--team-name-size', '0.82rem');
       } else if (teamCount >= 5) {
-        root.style.setProperty('--team-min-w', '132px');
+        root.style.setProperty('--team-min-w', '148px');
         root.style.setProperty('--team-pad-y', '8px');
         root.style.setProperty('--team-pad-x', '12px');
         root.style.setProperty('--team-score-size', '1.65rem');
         root.style.setProperty('--team-name-size', '0.88rem');
       } else {
-        root.style.setProperty('--team-min-w', '152px');
+        root.style.setProperty('--team-min-w', '166px');
         root.style.setProperty('--team-pad-y', '10px');
         root.style.setProperty('--team-pad-x', '14px');
         root.style.setProperty('--team-score-size', '1.85rem');
@@ -2320,18 +2154,60 @@
     }
 
     /* ============================================================
-       DIRECT SCORING, ANIMATIONS & MCHADI CONFETTI BURST
+       SCORING, STREAK, AUTO-UNBUZZ, ANIMATIONS & LEADERBOARD
        ============================================================ */
+    function allTokensUsed() {
+      let total = 0;
+      let used = 0;
+      appState.categories.forEach(function (cat) {
+        cat.subcategories.forEach(function (sub) {
+          sub.tokens.forEach(function (tok) {
+            total += 1;
+            if (tok.used) used += 1;
+          });
+        });
+      });
+      return total > 0 && used === total;
+    }
+
     function addTeamPoints(teamId, delta, cardEl) {
       const team = appState.teams.find(function (t) { return t.id === teamId; });
       if (!team) return;
 
-      appState.history.push({ type: 'score', teamId: teamId, delta: delta });
+      const prevStreak = appState.streakTeamId;
+      const prevBuzzQueue = appState.buzzQueue.slice();
+
+      appState.history.push({
+        type: 'score',
+        teamId: teamId,
+        delta: delta,
+        prevStreak: prevStreak,
+        prevBuzzQueue: prevBuzzQueue
+      });
+
       team.score += delta;
+
+      // For +10 and +15: update streak indicator and auto-unbuzz
+      if (delta === 10) {
+        appState.streakTeamId = teamId;
+        appState.buzzQueue = [];
+        broadcastHostSync();
+      } else if (delta === 15) {
+        appState.streakTeamId = '';
+        appState.buzzQueue = [];
+        broadcastHostSync();
+      }
+
+      // Open Leaderboard only after scoring the final round (+10 or +15)
+      if ((delta === 10 || delta === 15) && allTokensUsed()) {
+        appState.leaderboardOpen = true;
+      }
 
       renderTeamsBar();
       updateUndoButton();
+      if (appState.leaderboardOpen) openLeaderboardModal(false);
       persistState();
+      pushTabSync({ type: 'SCORE_EFFECT', teamId: teamId, delta: delta });
 
       const freshCard = document.querySelector(`.team-card[data-team-id="${teamId}"]`) || cardEl;
       if (freshCard) triggerScoreEffects(freshCard, delta);
@@ -2344,8 +2220,8 @@
       if (delta === 15) cardEl.classList.add('anim-glow-15');
 
       const badge = document.createElement('span');
-      badge.className = 'floating-score';
-      badge.textContent = `+${delta}`;
+      badge.className = 'floating-score' + (delta < 0 ? ' is-minus' : '');
+      badge.textContent = delta > 0 ? `+${delta}` : String(delta);
       cardEl.appendChild(badge);
       setTimeout(function () {
         if (badge.parentNode) badge.parentNode.removeChild(badge);
@@ -2397,10 +2273,11 @@
         prevUsed: prevUsed
       });
 
+      // Do NOT open leaderboard here; wait until the final score is awarded
       renderCategoriesGrid();
       updateUndoButton();
       persistState();
-      checkGameCompletion();
+      pushTabSync();
     }
 
     function handleUndo() {
@@ -2409,17 +2286,24 @@
       if (last.type === 'score') {
         const team = appState.teams.find(function (t) { return t.id === last.teamId; });
         if (team) team.score -= last.delta;
+        if (typeof last.prevStreak === 'string') appState.streakTeamId = last.prevStreak;
+        if (Array.isArray(last.prevBuzzQueue)) appState.buzzQueue = last.prevBuzzQueue;
+        appState.leaderboardOpen = false;
+        closeLeaderboardModal(false);
         renderTeamsBar();
+        broadcastHostSync();
       } else if (last.type === 'token') {
         const cat = appState.categories.find(function (c) { return c.id === last.catId; });
         const sub = cat && cat.subcategories.find(function (s) { return s.id === last.subId; });
         const tok = sub && sub.tokens.find(function (t) { return t.id === last.tokenId; });
         if (tok) tok.used = last.prevUsed;
+        appState.leaderboardOpen = false;
+        closeLeaderboardModal(false);
         renderCategoriesGrid();
-        closeLeaderboardModal();
       }
       updateUndoButton();
       persistState();
+      pushTabSync();
     }
 
     function updateUndoButton() {
@@ -2432,26 +2316,13 @@
       renderTeamsBar();
       broadcastHostSync();
       persistState();
+      pushTabSync();
     }
 
     /* ============================================================
-       END GAME LEADERBOARD MODAL (Tie-Aware)
+       END GAME LEADERBOARD MODAL
        ============================================================ */
-    function checkGameCompletion() {
-      let total = 0;
-      let used = 0;
-      appState.categories.forEach(function (cat) {
-        cat.subcategories.forEach(function (sub) {
-          sub.tokens.forEach(function (tok) {
-            total += 1;
-            if (tok.used) used += 1;
-          });
-        });
-      });
-      if (total > 0 && used === total) openLeaderboardModal();
-    }
-
-    function openLeaderboardModal() {
+    function openLeaderboardModal(shouldSync) {
       const modal = document.getElementById('leaderboard-modal');
       const list = document.getElementById('leaderboard-list');
       if (!modal || !list) return;
@@ -2487,11 +2358,21 @@
       });
 
       modal.classList.remove('hidden');
+      if (shouldSync !== false) {
+        appState.leaderboardOpen = true;
+        persistState();
+        pushTabSync();
+      }
     }
 
-    function closeLeaderboardModal() {
+    function closeLeaderboardModal(shouldSync) {
       const modal = document.getElementById('leaderboard-modal');
       if (modal) modal.classList.add('hidden');
+      if (shouldSync !== false) {
+        appState.leaderboardOpen = false;
+        persistState();
+        pushTabSync();
+      }
     }
 
     /* ============================================================
@@ -2510,7 +2391,6 @@
       if (!modal || !frame || !linkText) return;
 
       const shareUrl = getRoomShareUrl();
-      frame.innerHTML = '';
       frame.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=210x210&data=${encodeURIComponent(shareUrl)}" alt="QR Code" width="210" height="210" style="display:block; border-radius:6px;" />`;
       linkText.textContent = shareUrl;
       if (copyBtn) copyBtn.textContent = 'Copy';
@@ -2544,7 +2424,7 @@
 
     function confirmNewGame() {
       closeNewGameModal();
-      closeLeaderboardModal();
+      closeLeaderboardModal(false);
       closeQrModal();
       closeBuzzerPreview();
 
@@ -2566,12 +2446,15 @@
         categories: [],
         teams: [],
         history: [],
-        buzzQueue: []
+        buzzQueue: [],
+        streakTeamId: '',
+        leaderboardOpen: false
       };
 
       showScreen('setup');
       renderSetup();
       persistState();
+      pushTabSync();
     }
 
     function handleBackdropClose(event, modalId) {
@@ -2662,6 +2545,44 @@
       el.classList.toggle('hidden', !show);
     }
 
+    function schedulePlayerReconnect(roomId) {
+      if (reconnectTimer) return;
+      reconnectTimer = setTimeout(function () {
+        reconnectTimer = null;
+        if (!peerInstance || peerInstance.destroyed) {
+          createPlayerPeer(roomId);
+        } else if (peerInstance.disconnected) {
+          try { peerInstance.reconnect(); } catch (e) {}
+        } else {
+          connectPlayerToHost(roomId);
+        }
+      }, 1500);
+    }
+
+    function createPlayerPeer(roomId) {
+      if (typeof Peer === 'undefined') {
+        setPlayerStatus('Connection library unavailable', true);
+        return;
+      }
+      if (peerInstance) {
+        try { peerInstance.destroy(); } catch (e) {}
+        peerInstance = null;
+      }
+      peerInstance = new Peer(PEER_CONFIG);
+      peerInstance.on('open', function () {
+        connectPlayerToHost(roomId);
+      });
+      peerInstance.on('disconnected', function () {
+        if (peerInstance && !peerInstance.destroyed) {
+          try { peerInstance.reconnect(); } catch (e) {}
+        }
+      });
+      peerInstance.on('error', function () {
+        if (playerState.teams.length === 0) setPlayerStatus('Reconnecting...', true);
+        schedulePlayerReconnect(roomId);
+      });
+    }
+
     function initPlayerMode(roomId) {
       playerState.roomId = roomId;
       showScreen('player');
@@ -2677,49 +2598,46 @@
         roomChannel.postMessage({ type: 'PLAYER_HELLO' });
       }
 
-      // Cross-device PeerJS connection
-      if (typeof Peer !== 'undefined') {
-        peerInstance = new Peer();
-        peerInstance.on('open', function () {
-          connectPlayerToHost(roomId);
-        });
-        peerInstance.on('error', function () {
-          setPlayerStatus('Reconnecting...', true);
-          setTimeout(function () { connectPlayerToHost(roomId); }, 1800);
-        });
-      } else {
-        setPlayerStatus('Connection library unavailable', true);
-      }
+      createPlayerPeer(roomId);
     }
 
     function connectPlayerToHost(roomId) {
       if (!peerInstance || peerInstance.destroyed) return;
       if (playerConn && playerConn.open) return;
 
-      const conn = peerInstance.connect(peerIdForRoom(roomId), { reliable: true });
-      playerConn = conn;
+      try {
+        const conn = peerInstance.connect(peerIdForRoom(roomId), { reliable: true });
+        playerConn = conn;
 
-      conn.on('open', function () {
-        conn.send({ type: 'REQUEST_TEAMS' });
-        if (retryTimer) clearInterval(retryTimer);
-        retryTimer = setInterval(function () {
-          if (playerState.teams.length > 0) {
-            clearInterval(retryTimer);
-            retryTimer = null;
-          } else if (playerConn && playerConn.open) {
-            playerConn.send({ type: 'REQUEST_TEAMS' });
-          }
-        }, 1500);
-      });
+        conn.on('open', function () {
+          conn.send({ type: 'REQUEST_TEAMS' });
+          if (retryTimer) clearInterval(retryTimer);
+          retryTimer = setInterval(function () {
+            if (playerState.teams.length > 0) {
+              clearInterval(retryTimer);
+              retryTimer = null;
+            } else if (playerConn && playerConn.open) {
+              try { playerConn.send({ type: 'REQUEST_TEAMS' }); } catch (e) {}
+            }
+          }, 1200);
+        });
 
-      conn.on('data', function (data) {
-        applyPlayerSync(data);
-      });
+        conn.on('data', function (data) {
+          applyPlayerSync(data);
+        });
 
-      conn.on('close', function () {
-        if (!playerState.selectedTeamId) setPlayerStatus('Reconnecting...', true);
-        setTimeout(function () { connectPlayerToHost(roomId); }, 1800);
-      });
+        conn.on('close', function () {
+          if (playerState.teams.length === 0) setPlayerStatus('Reconnecting...', true);
+          schedulePlayerReconnect(roomId);
+        });
+
+        conn.on('error', function () {
+          if (playerState.teams.length === 0) setPlayerStatus('Reconnecting...', true);
+          schedulePlayerReconnect(roomId);
+        });
+      } catch (err) {
+        schedulePlayerReconnect(roomId);
+      }
     }
 
     function applyPlayerSync(msg) {
@@ -2731,6 +2649,10 @@
       }
       if (playerState.teams.length > 0) {
         setPlayerStatus('', false);
+        if (retryTimer) {
+          clearInterval(retryTimer);
+          retryTimer = null;
+        }
       }
       renderPlayerStages();
     }
@@ -2820,11 +2742,12 @@
           showScreen('board');
           renderBoard();
           initHostNetworking(appState.roomId);
-          checkGameCompletion();
+          if (appState.leaderboardOpen) openLeaderboardModal(false);
         } else {
           appState.screen = 'setup';
           showScreen('setup');
           renderSetup();
+          initTabSync();
         }
       }
     }
