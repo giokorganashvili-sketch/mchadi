@@ -795,24 +795,30 @@
       overflow: hidden;
     }
 
-    .photo-frame {
+  .photo-frame {
       position: relative;
-      width: min(900px, calc(100vw - 48px), calc((100vh - 200px) * (900 / 700)));
-      aspect-ratio: 900 / 700;
+      width: fit-content;
+      height: fit-content;
+      max-width: min(92vw, 1080px);
       max-height: calc(100vh - 190px);
       background-color: var(--surface-container-low);
       border: 3px solid var(--outline);
       border-radius: var(--rounded-lg);
       box-shadow: var(--shadow-navy-deep);
       overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       animation: modalPop var(--dur-short) var(--ease-bounce);
     }
 
     .photo-frame img {
       display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: calc(100vh - 196px);
+      object-fit: contain;
     }
 
     .photo-close-btn {
